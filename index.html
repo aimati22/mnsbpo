@@ -870,6 +870,7 @@
           </div>
         </div>
         <div class="header-actions">
+          <button type="button" class="btn btn-outline" id="pinFloatBtn" onclick="toggleFloatWindow()">📌 Pin / Float</button>
           <button type="button" class="btn btn-primary" onclick="copyManagerReport()">Copy Summary</button>
           <button type="button" class="btn btn-outline" onclick="resetCall()">Reset / Next Call</button>
         </div>
@@ -2234,6 +2235,48 @@
     });
         if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+        let pipWindow = null;
+    async function toggleFloatWindow() {
+      if (pipWindow && !pipWindow.closed) {
+        pipWindow.close();
+        pipWindow = null;
+        return;
+      }
+      if (!('documentPictureInPicture' in window)) {
+        showToast('Pin works in Chrome/Edge PC. Or use Win+Ctrl+T.');
+        return;
+      }
+      try {
+        pipWindow = await window.documentPictureInPicture.requestWindow({ width: 420, height: 620 });
+        [...document.styleSheets].forEach((sheet) => {
+          try {
+            const style = document.createElement('style');
+            style.textContent = [...sheet.cssRules].map((r) => r.cssText).join('');
+            pipWindow.document.head.appendChild(style);
+          } catch (_) {}
+        });
+        const main = document.querySelector('main.container');
+        const placeholder = document.createElement('div');
+        placeholder.style.cssText = 'text-align:center;padding:40px;font-weight:700;color:#64748b;';
+        placeholder.textContent = 'App is pinned in a floating window. Close it to bring back here.';
+        main.parentNode.insertBefore(placeholder, main);
+        pipWindow.document.body.style.background = '#f1f5f9';
+        pipWindow.document.body.style.padding = '10px';
+        pipWindow.document.body.appendChild(main);
+
+        const btn = document.getElementById('pinFloatBtn');
+        if (btn) btn.textContent = '↩ Unpin';
+
+        pipWindow.addEventListener('pagehide', () => {
+          placeholder.parentNode.insertBefore(main, placeholder);
+          placeholder.remove();
+          pipWindow = null;
+          if (btn) btn.textContent = '📌 Pin / Float';
+        });
+      } catch (err) {
+        showToast('Could not open floating window.');
+      }
     }
   </script>
 
