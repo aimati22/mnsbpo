@@ -2219,25 +2219,6 @@
       saveState();
       syncUI();
     }
-
-    function toggleBizVerify(checked) {
-      state.verifyBiz = !!checked;
-      saveState();
-      updateProgressBar();
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      buildRatingButtons();
-      buildRichToolbars();
-      loadState();
-      loadRichScripts();
-      initEditableTitles();
-      initEditableClosingBox();
-      initDragAndDrop();
-
-      const apptDateEl = getEl('apptDate');
-      const apptTimeEl = getEl('apptTime');
-      if (apptDateEl) {
         apptDateEl.addEventListener('input', handleApptChange);
         apptDateEl.addEventListener('change', handleApptChange);
       }
@@ -2249,10 +2230,6 @@
       syncUI();
       updateClosingScript();
     });
-      const list = [...document.querySelectorAll(sel)];
-      if (pipWindow && !pipWindow.closed) list.push(...pipWindow.document.querySelectorAll(sel));
-      return list;
-    }
     async function toggleFloatWindow() {
       if (pipWindow && !pipWindow.closed) {
         pipWindow.close();
