@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+
+
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BPO Cold Call Check-List — Janitorial Solutions</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    /* Sticky Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+       .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand h1 { font-size: 17px; font-weight: 800; color: var(--text); line-height: 1.2; }
+    .brand p { font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 5px rgba(79, 70, 229, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-outline {
+      background: #fff;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+
+    .progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      margin-bottom: 6px;
+    }
+
+    .counter-group { display: flex; align-items: center; gap: 8px; }
+    .counter-text { font-weight: 800; color: var(--text); }
+
+    .status-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .status-badge.done { background: #d1fae5; color: #065f46; }
+
+    .filter-tabs {
+      display: flex;
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 8px;
+    }
+    .filter-tab {
+      border: none;
+      background: transparent;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+    }
+    .filter-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #6366f1);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .progress-fill.done { background: linear-gradient(90deg, #10b981, #059669); }
+
+    /* Main Container */
+    .container {
+      max-width: 900px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* Checklist Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card.checked {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+    .card.highlighted {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+    }
+    .card.hidden { display: none; }
+    .card.dragging {
+      opacity: 0.5;
+      border: 2px dashed var(--primary);
+      background: #eef2ff;
+    }
+    .card.drag-over {
+      border-top: 3px solid var(--primary);
+    }
+
+    .drag-handle {
+      cursor: grab;
+      color: #94a3b8;
+      font-size: 16px;
+      line-height: 1;
+      padding: 2px 4px 0 0;
+      user-select: none;
+      flex-shrink: 0;
+      transition: color 0.15s ease;
+    }
+    .drag-handle:hover { color: var(--primary); }
+    .drag-handle:active { cursor: grabbing; }
+
+    .card-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .chk-wrap {
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .chk-wrap input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .card-body { flex: 1; min-width: 0; }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .card-title-editable {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 6px;
+      margin: -2px -6px;
+      border-radius: 6px;
+      border: 1px dashed transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .card-title-editable:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    .card-title-editable:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    .edit-title-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .edit-title-btn:hover {
+      color: var(--primary);
+      background: #eef2ff;
+    }
+    .card.checked .card-title {
+      text-decoration: line-through;
+      color: #047857;
+    }
+
+    .tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .tag.purple { background: #f3e8ff; color: #7e22ce; }
+    .tag.ask-now { background: #4f46e5; color: #fff; }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .eye-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .eye-btn:hover { background: #eef2ff; border-color: #6366f1; color: #4338ca; }
+    .eye-btn.active { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+
+    .state-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+    .card.checked .state-pill { background: #d1fae5; color: #047857; }
+
+    /* Inputs & Resizable Textareas */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+    .textarea {
+      resize: vertical;
+      min-height: 40px;
+      margin-top: 6px;
+    }
+
+    .preview-bar {
+      margin-top: 6px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      font-size: 12.5px;
+      color: #475569;
+    }
+    .say-pill {
+      display: inline-block;
+      margin-top: 3px;
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    /* Quick-Pick Pills */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .pill-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill-btn:hover { border-color: #6366f1; background: #eef2ff; }
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 5px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Rating 1-10 Grid */
+    .rating-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    @media (max-width: 600px) { .rating-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .rate-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 8px;
+      padding: 7px 0;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .rate-btn:hover { border-color: #6366f1; background: #eef2ff; }
+    .rate-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .rate-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4f46e5;
+      margin-bottom: 4px;
+      display: none;
+    }
+    .rate-hint.show { display: block; }
+
+    /* Collapsible Script Drawer & Rich-Text Editor */
+    .script-drawer {
+      display: none;
+      margin-bottom: 11px;
+      padding: 10px 12px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+    }
+    .script-drawer.open { display: block; }
+    .script-drawer-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .script-drawer-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #3730a3;
+    }
+    .script-saved-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: #4f46e5;
+    }
+    .rte-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 8px;
+      padding: 6px 8px;
+      background: #f8fafc;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+    }
+    .rte-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: all 0.12s ease;
+    }
+    .rte-btn:hover { background: #eef2ff; border-color: #6366f1; }
+    .rte-sep { width: 1px; height: 18px; background: #cbd5e1; margin: 0 2px; }
+    .color-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #94a3b8;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease;
+    }
+    .color-swatch:hover { transform: scale(1.15); }
+    .rte-editor {
+      width: 100%;
+      min-height: 92px;
+      max-height: 320px;
+      overflow-y: auto;
+      resize: vertical;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #a5b4fc;
+      background: #ffffff;
+      color: #1e1b4b;
+      font-size: 13.5px;
+      line-height: 1.6;
+      outline: none;
+    }
+    .rte-editor:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+    .rte-editor hr { border: none; border-top: 1px dashed #cbd5e1; margin: 8px 0; }
+
+    /* Live Closing Script Box */
+    .closing-box {
+      margin-top: 8px;
+      background: #ffffff;
+      border: 2px solid #fca5a5;
+      border-radius: 16px;
+      padding: 26px 24px 20px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.08);
+    }
+    .closing-pill {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .closing-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: #991b1b;
+      margin-bottom: 14px;
+    }
+    .closing-main-line {
+      font-size: 18px;
+      line-height: 1.9;
+      color: #0f172a;
+      max-width: 780px;
+      margin: 0 auto 10px;
+    }
+    .dyn-slot {
+      display: inline-block;
+      min-width: 90px;
+      padding: 0 8px;
+      border-bottom: 2.5px solid #0f172a;
+      color: #dc2626;
+      font-weight: 900;
+      margin: 0 2px;
+    }
+    .spoken-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .closing-example {
+      max-width: 680px;
+      margin: 8px auto 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      font-size: 13px;
+      color: #475569;
+    }
+    .closing-footer-line {
+      font-size: 16px;
+      color: #1e293b;
+      margin-top: 8px;
+    }
+    .slash { color: #dc2626; font-weight: 900; margin: 0 6px; }
+    .closing-editable {
+      border-radius: 6px;
+      padding: 2px 6px;
+      margin: -2px -6px;
+      border: 1px dashed transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .closing-editable:hover {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+    .closing-editable:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+    .closing-edit-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: #b91c1c;
+      opacity: 0.75;
+      margin-top: -6px;
+      margin-bottom: 12px;
+    }
+
+    .optional-verify {
+      max-width: 740px;
+      margin: 20px auto 0;
+      padding-top: 14px;
+      border-top: 1px dashed #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .optional-verify label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* Live Manager Call Report Card */
+    .report-card {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .report-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .report-title { font-size: 18px; font-weight: 800; color: var(--text); }
+    .report-sub { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .report-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) { .report-grid { grid-template-columns: 1fr; } }
+    .report-row {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .report-row.full { grid-column: 1 / -1; }
+    .report-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+      margin-bottom: 3px;
+    }
+    .report-value {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .report-value.muted { color: #94a3b8; font-weight: 500; }
+
+    /* Stylish Author Footer */
+    .author-footer {
+      max-width: 900px;
+      margin: 24px auto 0;
+      padding: 0 14px;
+    }
+    .author-footer-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+      border: 1px solid #334155;
+    }
+    .author-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .author-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 2px solid rgba(165, 180, 252, 0.45);
+    }
+    .author-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .author-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+    .author-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .author-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .contact-chip:hover {
+      transform: translateY(-1px);
+    }
+    .contact-chip.whatsapp {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .contact-chip.whatsapp:hover {
+      background: rgba(16, 185, 129, 0.25);
+    }
+    .contact-chip.email {
+      background: rgba(99, 102, 241, 0.18);
+      color: #a5b4fc;
+      border: 1px solid rgba(165, 180, 252, 0.35);
+    }
+    .contact-chip.email:hover {
+      background: rgba(99, 102, 241, 0.28);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media print {
+      .header, .eye-btn, .script-drawer, .report-actions, .toast { display: none !important; }
+      body { background: #ffffff; padding-bottom: 0; }
+      .card, .closing-box, .report-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+        <div class="logo">
+  <img src="john.jpg" alt="John Martin" onerror="this.remove(); if(!this.parentElement.textContent.trim()) this.parentElement.textContent='JS';">
+</div>
+            <h1>BPO Cold Call Check-List</h1>
+            <p>Live Call Companion &amp; Closing Script — Janitorial Solutions</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary" onclick="copyManagerReport()">Copy Summary</button>
+          <button type="button" class="btn btn-outline" onclick="resetCall()">Reset / Next Call</button>
+        </div>
+      </div>
+
+      <div class="progress-meta">
+        <div class="counter-group">
+          <span class="counter-text" id="counterText">0 / 11 Completed</span>
+          <span class="status-badge" id="statusBadge">Remaining: 11 items</span>
+        </div>
+        <div class="filter-tabs">
+          <button type="button" class="filter-tab active" data-filter="all" onclick="setFilter('all')">All (11)</button>
+          <button type="button" class="filter-tab" data-filter="missing" onclick="setFilter('missing')">Missing</button>
+          <button type="button" class="filter-tab" data-filter="done" onclick="setFilter('done')">Done</button>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%;"></div></div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Appointment Date & Time -->
+    <div class="card" id="card-appt">
+      <div class="card-row">
+        <div class="chk-wrap"><input type="checkbox" id="chk-appt" onchange="toggleCheck('appt', this.checked)"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-title-group">
+              <label for="chk-appt" class="card-title card-title-editable" contenteditable="true" spellcheck="false" title="Click to edit this question (auto-saved)">1. Appointment date and time 00000000000</label><button type="button" class="edit-title-btn" title="Edit question">✎</button>
+            </div>
+            <div class="header-right">
+              <button type="button" class="eye-btn" id="eye-appt" onclick="toggleDrawer('appt')">👁 Script</button>
+              <span class="state-pill" id="pill-appt">Missing</span>
+            </div>
+          </div>
+          <div class="script-drawer" id="drawer-appt">
+            <div class="script-drawer-header">
+              <span class="script-drawer-label">Rich-Text Script &amp; Q&amp;A (Auto-Saved)</span>
+              <span class="script-saved-hint" id="hint-appt">Saved</span>
+            </div>
+            <div class="rte-toolbar" data-rte-for="appt"><button type="button" class="rte-btn" title="Bold"><b>B</b></button><span class="rte-sep"></span><button type="button" class="color-swatch" title="Color: Red" style="background-color: rgb(220, 38, 38);"></button><button type="button" class="color-swatch" title="Color: Blue" style="background-color: rgb(37, 99, 235);"></button><button type="button" class="color-swatch" title="Color: Magenta" style="background-color: rgb(217, 70, 239);"></button><button type="button" class="color-swatch" title="Color: Green" style="background-color: rgb(22, 163, 74);"></button><button type="button" class="color-swatch" title="Color: Slate" style="background-color: rgb(15, 23, 42);"></button><span class="rte-sep"></span><button type="button" class="rte-btn" title="Insert Arrow">→</button><button type="button" class="rte-btn" title="Insert Divider">---</button><button type="button" class="rte-btn" title="Reset this Q&amp;A to default script" style="margin-left: auto;">Default</button></div>
+            <div class="rte-editor" contenteditable="true" id="script-box-appt"><div><span style="color:#dc2626;font-weight:700;">→</span> Let's make it on <b>Friday at 10 AM</b>? / <b>Friday at 4 PM</b> convenient for you?</div><hr><div><b>Confirm:</b> Alright, so <span style="color:#2563eb;font-weight:700;">[Day]</span> at <span style="color:#2563eb;font-weight:700;">[Time]</span> is confirmed.</div></div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="apptDate">Pick Date</label>
+              <input type="date" id="apptDate" class="input">
+            </div>
+            <div>
+              <label class="field-label" for="apptTime">Pick Time</label>
+              <input type="time" id="apptTime" class="input">
+            </div>
+          </div>
+          <div class="preview-bar" id="apptPreview">Standard: <strong>12 AM</strong> on <strong>Wednesday</strong>, <strong>23 December</strong><br><span class="say-pill">Say it like: 12 AM on Wednesday, December twenty-third</span></div>
+          <textarea rows="1" id="apptNotes" class="textarea" placeholder="Optional note (drag corner to resize)..." oninput="saveField('apptNotes', this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Name -->
+    <div class="card" id="card-name">
+      <div class="card-row">
+        <div class="chk-wrap"><input type="checkbox" id="chk-name" onchange="toggleCheck('name', this.checked)"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-title-group">
+              <label for="chk-name" class="card-title card-title-editable" contenteditable="true" spellcheck="false" title="Click to edit this question (auto-saved)">2. Name</label><button type="button" class="edit-title-btn" title="Edit question">✎</button>
+            </div>
+            <div class="header-right">
+              <button type="button" class="eye-btn" id="eye-name" onclick="toggleDrawer('name')">👁 Script</button>
+              <span class="state-pill" id="pill-name">Missing</span>
+            </div>
+          </div>
+          <div class="script-drawer" id="drawer-name">
+            <div class="script-drawer-header">
+              <span class="script-drawer-label">Rich-Text Script &amp; Q&amp;A (Auto-Saved)</span>
+              <span class="script-saved-hint" id="hint-name">Saved</span>
+            </div>
+            <div class="rte-toolbar" data-rte-for="name"><button type="button" class="rte-btn" title="Bold"><b>B</b></button><span class="rte-sep"></span><button type="button" class="color-swatch" title="Color: Red" style="background-color: rgb(220, 38, 38);"></button><button type="button" class="color-swatch" title="Color: Blue" style="background-color: rgb(37, 99, 235);"></button><button type="button" class="color-swatch" title="Color: Magenta" style="background-color: rgb(217, 70, 239);"></button><button type="button" class="color-swatch" title="Color: Green" style="background-color: rgb(22, 163, 74);"></button><button type="button" class="color-swatch" title="Color: Slate" style="background-color: rgb(15, 23, 42);"></button><span class="rte-sep"></span><button type="button" class="rte-btn" title="Insert Arrow">→</button><button type="button" class="rte-btn" title="Insert Divider">---</button><button type="button" class="rte-btn" title="Reset this Q&amp;A to default script" style="margin-left: auto;">Default</button></div>
+            <div class="rte-editor" contenteditable="true" id="script-box-name"><div><span style="color:#dc2626;font-weight:700;">→</span> Can I have your <b>first and last name</b> so my manager can address you properly?</div></div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="firstName">First Name</label>
+              <input type="text" id="firstName" class="input" placeholder="e.g., John" oninput="saveFieldAndCheck('firstName', this.value, 'name')">
+            </div>
+            <div>
+              <label class="field-label" for="lastName">Last Name</label>
+              <input type="text" id="lastName" class="input" placeholder="e.g., Smith" oninput="saveFieldAndCheck('lastName', this.value, 'name')">
+            </div>
+          </div>
+          <textarea rows="1" id="nameNotes" class="textarea" placeholder="Optional note (drag corner to resize)..." oninput="saveField('nameNotes', this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Job Title -->
+    <div class="card" id="card-title">
+      <div class="card-row">
+        <div class="chk-wrap"><input type="checkbox" id="chk-title" onchange="toggleCheck('title', this.checked)"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-title-group">
+              <label for="chk-title" class="card-title card-title-editable" contenteditable="true" spellcheck="false" title="Click to edit this question (auto-saved)">3. Job Title</label><button type="button" class="edit-title-btn" title="Edit question">✎</button>
+            </div>
+            <div class="header-right">
+              <button type="button" class="eye-btn" id="eye-title" onclick="toggleDrawer('title')">👁 Script</button>
+              <span class="state-pill" id="pill-title">Missing</span>
+            </div>
+          </div>
+          <div class="script-drawer" id="drawer-title">
+            <div class="script-drawer-header">
+              <span class="script-drawer-label">Rich-Text Script &amp; Q&amp;A (Auto-Saved)</span>
+              <span class="script-saved-hint" id="hint-title">Saved</span>
+            </div>
+            <div class="rte-toolbar" data-rte-for="title"><button type="button" class="rte-btn" title="Bold"><b>B</b></button><span class="rte-sep"></span><button type="button" class="color-swatch" title="Color: Red" style="background-color: rgb(220, 38, 38);"></button><button type="button" class="color-swatch" title="Color: Blue" style="background-color: rgb(37, 99, 235);"></button><button type="button" class="color-swatch" title="Color: Magenta" style="background-color: rgb(217, 70, 239);"></button><button type="button" class="color-swatch" title="Color: Green" style="background-color: rgb(22, 163, 74);"></button><button type="button" class="color-swatch" title="Color: Slate" style="background-color: rgb(15, 23, 42);"></button><span class="rte-sep"></span><button type="button" class="rte-btn" title="Insert Arrow">→</button><button type="button" class="rte-btn" title="Insert Divider">---</button><button type="button" class="rte-btn" title="Reset this Q&amp;A to default script" style="margin-left: auto;">Default</button></div>
+            <div class="rte-editor" contenteditable="true" id="script-box-title"><div><span style="color:#dc2626;font-weight:700;">→</span> And what's your job title? So you're the business <b>owner</b>, right?</div></div>
+          </div>
+          <div class="pills" data-group="jobTitle">
+            <button type="button" class="pill-btn" data-value="Owner" onclick="selectJobTitle('Owner')">Owner</button>
+            <button type="button" class="pill-btn" data-value="Manager" onclick="selectJobTitle('Manager')">Manager</button>
+            <button type="button" class="pill-btn" data-value="Other" onclick="selectJobTitle('Other')">Other</button>
+          </div>
+          <input type="text" id="jobTitleCustom" class="input" style="display:none; margin-bottom:6px;" placeholder="Enter custom job title..." oninput="saveField('jobTitleCustom', this.value)">
+          <textarea rows="1" id="titleNotes" class="textarea" placeholder="Optional note (drag corner to resize)..." oninput="saveField('titleNotes', this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Current cleaning situation -->
+    <div class="card" id="card-situation">
+      <div class="card-row">
+        <div class="chk-wrap"><input type="checkbox" id="chk-situation" onchange="toggleCheck('situation', this.checked)"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-title-group">
+              <label for="chk-situation" class="card-title card-title-editable" contenteditable="true" spellcheck="false" title="Click to edit this question (auto-saved)">4. Current cleaning situation</label><button type="button" class="edit-title-btn" title="Edit question">✎</button>
+            </div>
+            <div class="header-right">
+              <button type="button" class="eye-btn" id="eye-situation" onclick="toggleDrawer('situation')">👁 Script</button>
+              <span class="state-pill" id="pill-situation">Missing</span>
+            </div>
+          </div>
+          <div class="script-drawer" id="drawer-situation">
+            <div class="script-drawer-header">
+              <span class="script-drawer-label">Rich-Text Script &amp; Q&amp;A (Auto-Saved)</span>
+              <span class="script-saved-hint" id="hint-situation">Saved</span>
+            </div>
+            <div class="rte-toolbar" data-rte-for="situation"><button type="button" class="rte-btn" title="Bold"><b>B</b></button><span class="rte-sep"></span><button type="button" class="color-swatch" title="Color: Red" style="background-color: rgb(220, 38, 38);"></button><button type="button" class="color-swatch" title="Color: Blue" style="background-color: rgb(37, 99, 235);"></button><button type="button" class="color-swatch" title="Color: Magenta" style="background-color: rgb(217, 70, 239);"></button><button type="button" class="color-swatch" title="Color: Green" style="background-color: rgb(22, 163, 74);"></button><button type="button" class="color-swatch" title="Color: Slate" style="background-color: rgb(15, 23, 42);"></button><span class="rte-sep"></span><button type="button" class="rte-btn" title="Insert Arrow">→</button><button type="button" class="rte-btn" title="Insert Divider">---</button><button type="button" class="rte-btn" title="Reset this Q&amp;A to default script" style="margin-left: auto;">Default</button></div>
+            <div class="rte-editor" contenteditable="true" id="script-box-situation"><div><b>Manager:</b> <span style="color:#d946ef;font-weight:700;">In-house</span> / <span style="color:#2563eb;font-weight:700;">Outsource</span></div><hr><div><span style="color:#dc2626;font-weight:700;">→</span> Do you currently have a cleaning company, or do you handle it in-house?</div></div>
+          </div>
+          <div class="pills" data-group="situation">
+            <button type="button" class="pill-btn" data-value="In-House" onclick="selectSituation('In-House')">In-House</button>
+            <button type="button" class="pill-btn" data-value="Outsource" onclick="selectSituation('Outsource')">Outsource</button>
+          </div>
+          <textarea rows="1" id="situationNotes" class="textarea" placeholder="Optional note (e.g., current vendor name or internal staff)..." oninput="saveField('situationNotes', this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Frequency -->
+    <div class="card" id="card-frequency">
+      <div class="card-row">
+        <div class="chk-wrap"><input type="checkbox" id="chk-frequency" onchange="toggleCheck('frequency', this.checked)"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-title-group">
+              <label for="chk-frequency" class="card-title card-title-editable" contenteditable="true" spellcheck="false" title="Click to edit this question (auto-saved)">5. Frequency</label><button type="button" class="edit-title-btn" title="Edit question">✎</button>
+            </div>
+            <div class="header-right">
+              <button type="button" class="eye-btn" id="eye-frequency" onclick="toggleDrawer('frequency')">👁 Script</button>
+              <span class="state-pill" id="pill-frequency">Missing</span>
+            </div>
+          </div>
+          <div class="script-drawer" id="drawer-frequency">
+            <div class="script-drawer-header">
+              <span class="script-drawer-label">Rich-Text Script &amp; Q&amp;A (Auto-Saved)</span>
+              <span class="script-saved-hint" id="hint-frequency">Saved</span>
+            </div>
+            <div class="rte-toolbar" data-rte-for="frequency"><button type="button" class="rte-btn" title="Bold"><b>B</b></button><span class="rte-sep"></span><button type="button" class="color-swatch" title="Color: Red" style="background-color: rgb(220, 38, 38);"></button><button type="button" class="color-swatch" title="Color: Blue" style="background-color: rgb(37, 99, 235);"></button><button type="button" class="color-swatch" title="Color: Magenta" style="background-color: rgb(217, 70, 239);"></button><button type="button" class="color-swatch" title="Color: Green" style="background-color: rgb(22, 163, 74);"></button><button type="button" class="color-swatch" title="Color: Slate" style="background-color: rgb(15, 23, 42);"></button><span class="rte-sep"></span><button type="button" class="rte-btn" title="Insert Arrow">→</button><button type="button" class="rte-btn" title="Insert Divider">---</button><button type="button" class="rte-btn" title="Reset this Q&amp;A to default script" style="margin-left: auto;">Default</button></div>
+            <div class="rte-editor" contenteditable="true" id="script-box-frequency"><div><span style="color:#dc2626;font-weight:700;">→</span> How often do you clean in a week?</div><div><b>If "every day":</b> Just to be clear, do you mean <b>5 days</b> or <b>7 days</b> in a week?</div></div>
+          </div>
+          <div class="pills" data-group="frequency">
+            <button type="button" class="pill-btn" data-value="1x/week" onclick="selectFrequency('1x/week')">1x/week</button>
+            <button type="button" class="pill-btn" data-value="2x/week" onclick="selectFrequency('2x/week')">2x/week</button>
+            <button type="button" class="pill-btn" data-value="3x/week" onclick="selectFrequency('3x/week')">3x/week</button>
+            <button type="button" class="pill-btn" data-value="5 days/week" onclick="selectFrequency('5 days/week')">5 days/week</button>
+            <button type="button" class="pill-btn" data-value="7 days/week" onclick="selectFrequency('7 days/week')">7 days/week</button>
+          </div>
+          <textarea rows="1" id="frequencyCustom" class="textarea" placeholder="Or type custom frequency (drag corner to resize)..." oninput="saveFieldAndCheck('frequencyCustom', this.value, 'frequency')"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Actively seeking question -->
+    <div class="card" id="card-seeking">
+      <div class="card-row">
+        <div class="chk-wrap"><input type="checkbox" id="chk-seeking" onchange="toggleCheck('seeking', this.checked)"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-title-group">
+              <label for="chk-seeking" class="card-title card-title-editable" contenteditable="true" spellcheck="false" title="Click to edit this question (auto-saved)">6. Actively seeking question</label><button type="button" class="edit-title-btn" title="Edit question">✎</button>
+              <span class="tag">Only for in-house</span>
+              <span class="tag ask-now" id="tag-seeking-now" style="display:none;">Ask This Now</span>
+            </div>
+            <div class="header-right">
+              <button type="button" class="eye-btn" id="eye-seeking" onclick="toggleDrawer('seeking')">👁 Script</button>
+              <span class="state-pill" id="pill-seeking">Missing</span>
+            </div>
+          </div>
+          <div class="script-drawer" id="drawer-seeking">
+            <div class="script-drawer-header">
+              <span class="script-drawer-label">Rich-Text Script &amp; Q&amp;A (Auto-Saved)</span>
+              <span class="script-saved-hint" id="hint-seeking">Saved</span>
+            </div>
+            <div class="rte-toolbar" data-rte-for="seeking"><button type="button" class="rte-btn" title="Bold"><b>B</b></button><span class="rte-sep"></span><button type="button" class="color-swatch" title="Color: Red" style="background-color: rgb(220, 38, 38);"></button><button type="button" class="color-swatch" title="Color: Blue" style="background-color: rgb(37, 99, 235);"></button><button type="button" class="color-swatch" title="Color: Magenta" style="background-color: rgb(217, 70, 239);"></button><button type="button" class="color-swatch" title="Color: Green" style="background-color: rgb(22, 163, 74);"></button><button type="button" class="color-swatch" title="Color: Slate" style="background-color: rgb(15, 23, 42);"></button><span class="rte-sep"></span><button type="button" class="rte-btn" title="Insert Arrow">→</button><button type="button" class="rte-btn" title="Insert Divider">---</button><button type="button" class="rte-btn" title="Reset this Q&amp;A to default script" style="margin-left: auto;">Default</button></div>
+            <div class="rte-editor" contenteditable="true" id="script-box-seeking"><div><span style="color:#dc2626;font-weight:700;">→</span> Are you actively looking to outsource now, or maybe in the future if you can get a better price?</div></div>
+          </div>
+          <div class="pills" data-group="seeking">
+            <button type="button" class="pill-btn" data-value="Yes" onclick="selectSeeking('Yes')">Yes</button>
+            <button type="button" class="pill-btn" data-value="No" onclick="selectSeeking('No')">No</button>
+            <button type="button" class="pill-btn" data-value="Maybe in future" onclick="selectSeeking('Maybe in future')">Maybe in future</button>
+          </div>
+          <textarea rows="1" id="seekingNotes" class="textarea" placeholder="Short note about their outsourcing timeline..." oninput="saveField('seekingNotes', this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. What are some of the things they aren't doin' well? -->
+    <div class="card" id="card-pain">
+      <div class="card-row">
+        <div class="chk-wrap"><input type="checkbox" id="chk-pain" onchange="toggleCheck('pain', this.checked)"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-title-group">
+              <label for="chk-pain" class="card-title card-title-editable" contenteditable="true" spellcheck="false" title="Click to edit this question (auto-saved)">7. What are some of the things they aren't doin' well?</label><button type="button" class="edit-title-btn" title="Edit question">✎</button>
+              <span class="tag purple">Outsource - if rating below 8</span>
+              <span class="tag ask-now" id="tag-pain-now" style="display:none;">Ask This Now</span>
+            </div>
+            <div class="header-right">
+              <button type="button" class="eye-btn" id="eye-pain" onclick="toggleDrawer('pain')">👁 Script</button>
+              <span class="state-pill" id="pill-pain">Missing</span>
+            </div>
+          </div>
+          <div class="script-drawer" id="drawer-pain">
+            <div class="script-drawer-header">
+              <span class="script-drawer-label">Rich-Text Script &amp; Q&amp;A (Auto-Saved)</span>
+              <span class="script-saved-hint" id="hint-pain">Saved</span>
+            </div>
+            <div class="rte-toolbar" data-rte-for="pain"><button type="button" class="rte-btn" title="Bold"><b>B</b></button><span class="rte-sep"></span><button type="button" class="color-swatch" title="Color: Red" style="background-color: rgb(220, 38, 38);"></button><button type="button" class="color-swatch" title="Color: Blue" style="background-color: rgb(37, 99, 235);"></button><button type="button" class="color-swatch" title="Color: Magenta" style="background-color: rgb(217, 70, 239);"></button><button type="button" class="color-swatch" title="Color: Green" style="background-color: rgb(22, 163, 74);"></button><button type="button" class="color-swatch" title="Color: Slate" style="background-color: rgb(15, 23, 42);"></button><span class="rte-sep"></span><button type="button" class="rte-btn" title="Insert Arrow">→</button><button type="button" class="rte-btn" title="Insert Divider">---</button><button type="button" class="rte-btn" title="Reset this Q&amp;A to default script" style="margin-left: auto;">Default</button></div>
+            <div class="rte-editor" contenteditable="true" id="script-box-pain"><div><span style="color:#dc2626;font-weight:700;">→</span> What are some of the things your current cleaning company isn't doing well?</div></div>
+          </div>
+          <textarea rows="2" id="painNotes" class="textarea" placeholder="e.g., inconsistent coverage, restrooms missed, trash overflow..." oninput="saveFieldAndCheck('painNotes', this.value, 'pain')"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Current company rating -->
+    <div class="card" id="card-rating">
+      <div class="card-row">
+        <div class="chk-wrap"><input type="checkbox" id="chk-rating" onchange="toggleCheck('rating', this.checked)"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-title-group">
+              <label for="chk-rating" class="card-title card-title-editable" contenteditable="true" spellcheck="false" title="Click to edit this question (auto-saved)">8. Current company rating (1 to 10, 1 lowest)</label><button type="button" class="edit-title-btn" title="Edit question">✎</button>
+              <span class="tag purple">Outsource</span>
+              <span class="tag ask-now" id="tag-rating-now" style="display:none;">Ask This Now</span>
+            </div>
+            <div class="header-right">
+              <button type="button" class="eye-btn" id="eye-rating" onclick="toggleDrawer('rating')">👁 Script</button>
+              <span class="state-pill" id="pill-rating">Missing</span>
+            </div>
+          </div>
+          <div class="script-drawer" id="drawer-rating">
+            <div class="script-drawer-header">
+              <span class="script-drawer-label">Rich-Text Script &amp; Q&amp;A (Auto-Saved)</span>
+              <span class="script-saved-hint" id="hint-rating">Saved</span>
+            </div>
+            <div class="rte-toolbar" data-rte-for="rating"><button type="button" class="rte-btn" title="Bold"><b>B</b></button><span class="rte-sep"></span><button type="button" class="color-swatch" title="Color: Red" style="background-color: rgb(220, 38, 38);"></button><button type="button" class="color-swatch" title="Color: Blue" style="background-color: rgb(37, 99, 235);"></button><button type="button" class="color-swatch" title="Color: Magenta" style="background-color: rgb(217, 70, 239);"></button><button type="button" class="color-swatch" title="Color: Green" style="background-color: rgb(22, 163, 74);"></button><button type="button" class="color-swatch" title="Color: Slate" style="background-color: rgb(15, 23, 42);"></button><span class="rte-sep"></span><button type="button" class="rte-btn" title="Insert Arrow">→</button><button type="button" class="rte-btn" title="Insert Divider">---</button><button type="button" class="rte-btn" title="Reset this Q&amp;A to default script" style="margin-left: auto;">Default</button></div>
+            <div class="rte-editor" contenteditable="true" id="script-box-rating"><div><span style="color:#dc2626;font-weight:700;">→</span> Just out of curiosity, how would you rate their service out of 10?</div><div><b>If 1–8:</b> That means there is some room for improvement.</div><div><b>If 9–10:</b> Are you open to comparing pricing just to make sure you get the best value?</div></div>
+          </div>
+          <div class="rating-grid" id="ratingGrid"><button type="button" class="rate-btn" data-score="1">1</button><button type="button" class="rate-btn" data-score="2">2</button><button type="button" class="rate-btn" data-score="3">3</button><button type="button" class="rate-btn" data-score="4">4</button><button type="button" class="rate-btn" data-score="5">5</button><button type="button" class="rate-btn" data-score="6">6</button><button type="button" class="rate-btn" data-score="7">7</button><button type="button" class="rate-btn" data-score="8">8</button><button type="button" class="rate-btn" data-score="9">9</button><button type="button" class="rate-btn" data-score="10">10</button></div>
+          <div class="rate-hint" id="rateHint"></div>
+          <textarea rows="1" id="ratingNotes" class="textarea" placeholder="Optional note about rating..." oninput="saveField('ratingNotes', this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. Who will meet our sales rep? -->
+    <div class="card" id="card-rep">
+      <div class="card-row">
+        <div class="chk-wrap"><input type="checkbox" id="chk-rep" onchange="toggleCheck('rep', this.checked)"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-title-group">
+              <label for="chk-rep" class="card-title card-title-editable" contenteditable="true" spellcheck="false" title="Click to edit this question (auto-saved)">9. Who will meet our sales rep?</label><button type="button" class="edit-title-btn" title="Edit question">✎</button>
+            </div>
+            <div class="header-right">
+              <button type="button" class="eye-btn" id="eye-rep" onclick="toggleDrawer('rep')">👁 Script</button>
+              <span class="state-pill" id="pill-rep">Missing</span>
+            </div>
+          </div>
+          <div class="script-drawer" id="drawer-rep">
+            <div class="script-drawer-header">
+              <span class="script-drawer-label">Rich-Text Script &amp; Q&amp;A (Auto-Saved)</span>
+              <span class="script-saved-hint" id="hint-rep">Saved</span>
+            </div>
+            <div class="rte-toolbar" data-rte-for="rep"><button type="button" class="rte-btn" title="Bold"><b>B</b></button><span class="rte-sep"></span><button type="button" class="color-swatch" title="Color: Red" style="background-color: rgb(220, 38, 38);"></button><button type="button" class="color-swatch" title="Color: Blue" style="background-color: rgb(37, 99, 235);"></button><button type="button" class="color-swatch" title="Color: Magenta" style="background-color: rgb(217, 70, 239);"></button><button type="button" class="color-swatch" title="Color: Green" style="background-color: rgb(22, 163, 74);"></button><button type="button" class="color-swatch" title="Color: Slate" style="background-color: rgb(15, 23, 42);"></button><span class="rte-sep"></span><button type="button" class="rte-btn" title="Insert Arrow">→</button><button type="button" class="rte-btn" title="Insert Divider">---</button><button type="button" class="rte-btn" title="Reset this Q&amp;A to default script" style="margin-left: auto;">Default</button></div>
+            <div class="rte-editor" contenteditable="true" id="script-box-rep"><div><span style="color:#dc2626;font-weight:700;">→</span> Will you be the person meeting with our sales rep and collecting the quote?</div><div><b>If NO:</b> May I have their name and job title?</div></div>
+          </div>
+          <div class="pills" data-group="rep">
+            <button type="button" class="pill-btn" data-value="Owner" onclick="selectRep('Owner')">Owner</button>
+            <button type="button" class="pill-btn" data-value="Manager" onclick="selectRep('Manager')">Manager</button>
+            <button type="button" class="pill-btn" data-value="Other Manager" onclick="selectRep('Other Manager')">Other Manager</button>
+          </div>
+          <input type="text" id="repCustom" class="input" style="display:none; margin-bottom:6px;" placeholder="Enter other manager's name &amp; title..." oninput="saveField('repCustom', this.value)">
+          <textarea rows="1" id="repNotes" class="textarea" placeholder="Backup / office manager name..." oninput="saveField('repNotes', this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. Ask Email -->
+    <div class="card" id="card-email">
+      <div class="card-row">
+        <div class="chk-wrap"><input type="checkbox" id="chk-email" onchange="toggleCheck('email', this.checked)"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-title-group">
+              <label for="chk-email" class="card-title card-title-editable" contenteditable="true" spellcheck="false" title="Click to edit this question (auto-saved)">10. Ask Email</label><button type="button" class="edit-title-btn" title="Edit question">✎</button>
+            </div>
+            <div class="header-right">
+              <button type="button" class="eye-btn" id="eye-email" onclick="toggleDrawer('email')">👁 Script</button>
+              <span class="state-pill" id="pill-email">Missing</span>
+            </div>
+          </div>
+          <div class="script-drawer" id="drawer-email">
+            <div class="script-drawer-header">
+              <span class="script-drawer-label">Rich-Text Script &amp; Q&amp;A (Auto-Saved)</span>
+              <span class="script-saved-hint" id="hint-email">Saved</span>
+            </div>
+            <div class="rte-toolbar" data-rte-for="email"><button type="button" class="rte-btn" title="Bold"><b>B</b></button><span class="rte-sep"></span><button type="button" class="color-swatch" title="Color: Red" style="background-color: rgb(220, 38, 38);"></button><button type="button" class="color-swatch" title="Color: Blue" style="background-color: rgb(37, 99, 235);"></button><button type="button" class="color-swatch" title="Color: Magenta" style="background-color: rgb(217, 70, 239);"></button><button type="button" class="color-swatch" title="Color: Green" style="background-color: rgb(22, 163, 74);"></button><button type="button" class="color-swatch" title="Color: Slate" style="background-color: rgb(15, 23, 42);"></button><span class="rte-sep"></span><button type="button" class="rte-btn" title="Insert Arrow">→</button><button type="button" class="rte-btn" title="Insert Divider">---</button><button type="button" class="rte-btn" title="Reset this Q&amp;A to default script" style="margin-left: auto;">Default</button></div>
+            <div class="rte-editor" contenteditable="true" id="script-box-email"><div><span style="color:#dc2626;font-weight:700;">→</span> Can I have your email, where I can send your calendar invitation?</div></div>
+          </div>
+          <div class="pills" data-group="emailStatus">
+            <button type="button" class="pill-btn" data-value="Yes" onclick="selectEmailStatus('Yes')">Provided (Yes)</button>
+            <button type="button" class="pill-btn" data-value="No" onclick="selectEmailStatus('No')">Declined / No</button>
+          </div>
+          <input type="email" id="emailInput" class="input" style="display:none; margin-bottom:6px;" placeholder="e.g., manager@company.com" oninput="saveFieldAndCheck('emailInput', this.value, 'email')">
+          <textarea rows="1" id="emailNotes" class="textarea" placeholder="Optional note (drag corner to resize)..." oninput="saveField('emailNotes', this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. Facility size in SQ feet -->
+    <div class="card" id="card-sqft">
+      <div class="card-row">
+        <div class="chk-wrap"><input type="checkbox" id="chk-sqft" onchange="toggleCheck('sqft', this.checked)"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-title-group">
+              <label for="chk-sqft" class="card-title card-title-editable" contenteditable="true" spellcheck="false" title="Click to edit this question (auto-saved)">11. Facility size in SQ feet</label><button type="button" class="edit-title-btn" title="Edit question">✎</button>
+            </div>
+            <div class="header-right">
+              <button type="button" class="eye-btn" id="eye-sqft" onclick="toggleDrawer('sqft')">👁 Script</button>
+              <span class="state-pill" id="pill-sqft">Missing</span>
+            </div>
+          </div>
+          <div class="script-drawer" id="drawer-sqft">
+            <div class="script-drawer-header">
+              <span class="script-drawer-label">Rich-Text Script &amp; Q&amp;A (Auto-Saved)</span>
+              <span class="script-saved-hint" id="hint-sqft">Saved</span>
+            </div>
+            <div class="rte-toolbar" data-rte-for="sqft"><button type="button" class="rte-btn" title="Bold"><b>B</b></button><span class="rte-sep"></span><button type="button" class="color-swatch" title="Color: Red" style="background-color: rgb(220, 38, 38);"></button><button type="button" class="color-swatch" title="Color: Blue" style="background-color: rgb(37, 99, 235);"></button><button type="button" class="color-swatch" title="Color: Magenta" style="background-color: rgb(217, 70, 239);"></button><button type="button" class="color-swatch" title="Color: Green" style="background-color: rgb(22, 163, 74);"></button><button type="button" class="color-swatch" title="Color: Slate" style="background-color: rgb(15, 23, 42);"></button><span class="rte-sep"></span><button type="button" class="rte-btn" title="Insert Arrow">→</button><button type="button" class="rte-btn" title="Insert Divider">---</button><button type="button" class="rte-btn" title="Reset this Q&amp;A to default script" style="margin-left: auto;">Default</button></div>
+            <div class="rte-editor" contenteditable="true" id="script-box-sqft"><div><span style="color:#dc2626;font-weight:700;">→</span> Roughly how big is your facility in square feet?</div></div>
+          </div>
+          <textarea rows="1" id="sqftInput" class="textarea" placeholder="e.g., 5,000 sq ft (drag corner to resize)..." oninput="saveFieldAndCheck('sqftInput', this.value, 'sqft')"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Auto-Filled Closing Script -->
+    <section class="closing-box" aria-label="Live Closing Script">
+      <div class="closing-pill">Live Closing Script — Auto-Filled From #1</div>
+      <h2 class="closing-title closing-editable" contenteditable="true" id="closingTitle" spellcheck="false" title="Click to edit title">We're all set now!</h2>
+      <p class="closing-main-line">
+        <span style="color:#dc2626;font-weight:900;">→</span>
+        <span class="closing-editable" contenteditable="true" id="closingLead" spellcheck="false">So, you will get a courtesy reminder, within 24 hours <strong>and</strong> the appointment is set: at</span>
+        <span class="dyn-slot" id="scriptTime">12 AM</span>
+        <span class="closing-editable" contenteditable="true" id="closingMid1" spellcheck="false">on</span>
+        <span class="dyn-slot" id="scriptDay">Wednesday</span>,
+        <span class="closing-editable" contenteditable="true" id="closingMid2" spellcheck="false">which is gonna be</span>
+        <span class="dyn-slot" id="scriptDate">23 December</span>
+        <span class="spoken-badge" id="scriptSpokenBadge">(say: "December twenty-third")</span>.
+      </p>
+      <div class="closing-example" id="closingExample"><strong>Say it naturally:</strong> "December twenty-third" &nbsp;/&nbsp; "the twenty-third of December"</div>
+      <p class="closing-footer-line closing-editable" contenteditable="true" id="closingFooter" spellcheck="false">
+        You'll receive a <strong>calendar</strong> invitation shortly.
+        <span class="slash">/</span>
+        Thanks for your <strong>time</strong> and have a <strong>good day</strong>!
+      </p>
+
+      <div class="optional-verify">
+        <label>
+          <input type="checkbox" id="chkVerifyBiz" onchange="toggleBizVerify(this.checked)">
+          Business Name &amp; Address Verified (optional):
+        </label>
+        <textarea rows="1" id="bizAddress" class="textarea" placeholder="Business name / street address note (drag corner to resize)..." oninput="saveField('bizAddress', this.value)"></textarea>
+      </div>
+    </section>
+
+    <!-- Live Manager Call Report Card -->
+    <section class="report-card" id="managerReportCard" aria-label="Manager Call Report">
+      <div class="report-header">
+        <div>
+          <h2 class="report-title">Manager Call Report (Screenshot / Copy Ready)</h2>
+          <p class="report-sub" id="reportMeta">0 / 11 Completed • Auto-updated from live call checklist</p>
+        </div>
+        <div class="report-actions">
+          <button type="button" class="btn btn-primary" onclick="copyManagerReport()">Copy Manager Report</button>
+          <button type="button" class="btn btn-outline" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <div class="report-grid" id="reportGrid">
+        <div class="report-row">
+          <div class="report-label">1. Appointment</div>
+          <div class="report-value">12 AM on Wednesday (23 December) — Say: December twenty-third</div>
+        </div>
+      
+        <div class="report-row">
+          <div class="report-label">2. Name</div>
+          <div class="report-value muted">Pending / Not captured</div>
+        </div>
+      
+        <div class="report-row">
+          <div class="report-label">3. Job Title</div>
+          <div class="report-value muted">Pending / Not captured</div>
+        </div>
+      
+        <div class="report-row">
+          <div class="report-label">4. Cleaning Situation</div>
+          <div class="report-value muted">Pending / Not captured</div>
+        </div>
+      
+        <div class="report-row">
+          <div class="report-label">5. Frequency</div>
+          <div class="report-value muted">Pending / Not captured</div>
+        </div>
+      
+        <div class="report-row">
+          <div class="report-label">6. Actively Seeking (In-House)</div>
+          <div class="report-value muted">Pending / Not captured</div>
+        </div>
+      
+        <div class="report-row">
+          <div class="report-label">7. Pain Points (Outsource &lt;8)</div>
+          <div class="report-value muted">Pending / Not captured</div>
+        </div>
+      
+        <div class="report-row">
+          <div class="report-label">8. Rating (1-10)</div>
+          <div class="report-value muted">Pending / Not captured</div>
+        </div>
+      
+        <div class="report-row">
+          <div class="report-label">9. Meeting Sales Rep</div>
+          <div class="report-value muted">Pending / Not captured</div>
+        </div>
+      
+        <div class="report-row">
+          <div class="report-label">10. Email</div>
+          <div class="report-value muted">Pending / Not captured</div>
+        </div>
+      
+        <div class="report-row">
+          <div class="report-label">11. Facility Size (SQ ft)</div>
+          <div class="report-value muted">Pending / Not captured</div>
+        </div>
+      
+        <div class="report-row full">
+          <div class="report-label">Business Name &amp; Address</div>
+          <div class="report-value muted">Pending / Not captured</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="author-footer">
+    <div class="author-footer-card">
+      <div class="author-info">
+        <div class="author-avatar">
+          <img src="john.jpg" alt="John Martin" onerror="this.style.display='none'; this.parentElement.textContent='JM';">
+        </div>
+        <div>
+          <div class="author-label">Created &amp; Maintained By</div>
+          <div class="author-name">John Martin</div>
+        </div>
+      </div>
+      <div class="author-contacts">
+        <a href="https://wa.me/19095291643" target="_blank" rel="noopener" class="contact-chip whatsapp">
+          <span>WhatsApp:</span> +1 (909) 529-1643
+        </a>
+        <a href="mailto:aimati1998@gmail.com" class="contact-chip email">
+          <span>Email:</span> aimati1998@gmail.com
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Manager report copied!</div>
+
+  <script>
+    const CALL_STORAGE_KEY = 'bpo_janitorial_call_data_v4';
+    const SCRIPTS_STORAGE_KEY = 'bpo_janitorial_rich_scripts_v2';
+    const TITLES_STORAGE_KEY = 'bpo_janitorial_custom_titles_v1';
+    const CLOSING_STORAGE_KEY = 'bpo_janitorial_closing_text_v1';
+    const ORDER_STORAGE_KEY = 'bpo_janitorial_card_order_v1';
+    const ITEM_IDS = ['appt', 'name', 'title', 'situation', 'frequency', 'seeking', 'pain', 'rating', 'rep', 'email', 'sqft'];
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+    const ORDINAL_WORDS = {
+      1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth',
+      6: 'sixth', 7: 'seventh', 8: 'eighth', 9: 'ninth', 10: 'tenth',
+      11: 'eleventh', 12: 'twelfth', 13: 'thirteenth', 14: 'fourteenth', 15: 'fifteenth',
+      16: 'sixteenth', 17: 'seventeenth', 18: 'eighteenth', 19: 'nineteenth', 20: 'twentieth',
+      21: 'twenty-first', 22: 'twenty-second', 23: 'twenty-third', 24: 'twenty-fourth', 25: 'twenty-fifth',
+      26: 'twenty-sixth', 27: 'twenty-seventh', 28: 'twenty-eighth', 29: 'twenty-ninth', 30: 'thirtieth',
+      31: 'thirty-first'
+    };
+
+    const RTE_COLORS = [
+      { label: 'Red', hex: '#dc2626' },
+      { label: 'Blue', hex: '#2563eb' },
+      { label: 'Magenta', hex: '#d946ef' },
+      { label: 'Green', hex: '#16a34a' },
+      { label: 'Slate', hex: '#0f172a' }
+    ];
+
+    const DEFAULT_RICH_SCRIPTS = {
+      appt: '<div><span style="color:#dc2626;font-weight:700;">&rarr;</span> Let\'s make it on <b>Friday at 10 AM</b>? / <b>Friday at 4 PM</b> convenient for you?</div><hr><div><b>Confirm:</b> Alright, so <span style="color:#2563eb;font-weight:700;">[Day]</span> at <span style="color:#2563eb;font-weight:700;">[Time]</span> is confirmed.</div>',
+      name: '<div><span style="color:#dc2626;font-weight:700;">&rarr;</span> Can I have your <b>first and last name</b> so my manager can address you properly?</div>',
+      title: '<div><span style="color:#dc2626;font-weight:700;">&rarr;</span> And what\'s your job title? So you\'re the business <b>owner</b>, right?</div>',
+      situation: '<div><b>Manager:</b> <span style="color:#d946ef;font-weight:700;">In-house</span> / <span style="color:#2563eb;font-weight:700;">Outsource</span></div><hr><div><span style="color:#dc2626;font-weight:700;">&rarr;</span> Do you currently have a cleaning company, or do you handle it in-house?</div>',
+      frequency: '<div><span style="color:#dc2626;font-weight:700;">&rarr;</span> How often do you clean in a week?</div><div><b>If "every day":</b> Just to be clear, do you mean <b>5 days</b> or <b>7 days</b> in a week?</div>',
+      seeking: '<div><span style="color:#dc2626;font-weight:700;">&rarr;</span> Are you actively looking to outsource now, or maybe in the future if you can get a better price?</div>',
+      pain: '<div><span style="color:#dc2626;font-weight:700;">&rarr;</span> What are some of the things your current cleaning company isn\'t doing well?</div>',
+      rating: '<div><span style="color:#dc2626;font-weight:700;">&rarr;</span> Just out of curiosity, how would you rate their service out of 10?</div><div><b>If 1–8:</b> That means there is some room for improvement.</div><div><b>If 9–10:</b> Are you open to comparing pricing just to make sure you get the best value?</div>',
+      rep: '<div><span style="color:#dc2626;font-weight:700;">&rarr;</span> Will you be the person meeting with our sales rep and collecting the quote?</div><div><b>If NO:</b> May I have their name and job title?</div>',
+      email: '<div><span style="color:#dc2626;font-weight:700;">&rarr;</span> Can I have your email, where I can send your calendar invitation?</div>',
+      sqft: '<div><span style="color:#dc2626;font-weight:700;">&rarr;</span> Roughly how big is your facility in square feet?</div>'
+    };
+
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function defaultState() {
+      const checked = {};
+      ITEM_IDS.forEach(id => { checked[id] = false; });
+      return {
+        checked,
+        apptDate: getTodayDateString(),
+        apptTime: '00:00',
+        apptNotes: '',
+        firstName: '',
+        lastName: '',
+        nameNotes: '',
+        jobTitle: '',
+        jobTitleCustom: '',
+        titleNotes: '',
+        situation: '',
+        situationNotes: '',
+        frequency: '',
+        frequencyCustom: '',
+        seeking: '',
+        seekingNotes: '',
+        painNotes: '',
+        rating: '',
+        ratingNotes: '',
+        rep: '',
+        repCustom: '',
+        repNotes: '',
+        emailStatus: '',
+        emailInput: '',
+        emailNotes: '',
+        sqftInput: '',
+        verifyBiz: false,
+        bizAddress: ''
+      };
+    }
+
+    const DEFAULT_REPORT_LABELS = {
+      appt: '1. Appointment',
+      name: '2. Name',
+      title: '3. Job Title',
+      situation: '4. Cleaning Situation',
+      frequency: '5. Frequency',
+      seeking: '6. Actively Seeking (In-House)',
+      pain: '7. Pain Points (Outsource <8)',
+      rating: '8. Rating (1-10)',
+      rep: '9. Meeting Sales Rep',
+      email: '10. Email',
+      sqft: '11. Facility Size (SQ ft)'
+    };
+
+    let state = defaultState();
+    let richScripts = { ...DEFAULT_RICH_SCRIPTS };
+    let customTitles = {};
+    let currentFilter = 'all';
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function formatTime12h(timeStr) {
+      if (!timeStr || !timeStr.includes(':')) return '';
+      const parts = timeStr.split(':');
+      let h = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      if (isNaN(h) || isNaN(m)) return '';
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return m === 0 ? `${h} ${ampm}` : `${h}:${String(m).padStart(2, '0')} ${ampm}`;
+    }
+
+    function formatDateParts(dateStr) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+        return { dayName: '', dayMonth: '', spokenDate: '', spokenAlt: '' };
+      }
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      if (isNaN(dt.getTime())) return { dayName: '', dayMonth: '', spokenDate: '', spokenAlt: '' };
+      const dayName = DAYS[dt.getDay()];
+      const monthName = MONTHS[dt.getMonth()];
+      const ordWord = ORDINAL_WORDS[d] || `${d}`;
+      return {
+        dayName,
+        dayMonth: `${d} ${monthName}`,
+        spokenDate: `${monthName} ${ordWord}`,
+        spokenAlt: `the ${ordWord} of ${monthName}`
+      };
+    }
+
+    function buildRatingButtons() {
+      const grid = document.getElementById('ratingGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rate-btn';
+        btn.dataset.score = String(i);
+        btn.textContent = String(i);
+        btn.onclick = () => selectRating(String(i));
+        grid.appendChild(btn);
+      }
+    }
+
+    function buildRichToolbars() {
+      document.querySelectorAll('.rte-toolbar').forEach(bar => {
+        const id = bar.dataset.rteFor;
+        bar.innerHTML = '';
+
+        const boldBtn = document.createElement('button');
+        boldBtn.type = 'button';
+        boldBtn.className = 'rte-btn';
+        boldBtn.innerHTML = '<b>B</b>';
+        boldBtn.title = 'Bold';
+        boldBtn.onclick = () => execRteCmd(id, 'bold');
+        bar.appendChild(boldBtn);
+
+        const sep1 = document.createElement('span');
+        sep1.className = 'rte-sep';
+        bar.appendChild(sep1);
+
+        RTE_COLORS.forEach(c => {
+          const sw = document.createElement('button');
+          sw.type = 'button';
+          sw.className = 'color-swatch';
+          sw.style.backgroundColor = c.hex;
+          sw.title = `Color: ${c.label}`;
+          sw.onclick = () => execRteCmd(id, 'foreColor', c.hex);
+          bar.appendChild(sw);
+        });
+
+        const sep2 = document.createElement('span');
+        sep2.className = 'rte-sep';
+        bar.appendChild(sep2);
+
+        const arrowBtn = document.createElement('button');
+        arrowBtn.type = 'button';
+        arrowBtn.className = 'rte-btn';
+        arrowBtn.textContent = '→';
+        arrowBtn.title = 'Insert Arrow';
+        arrowBtn.onclick = () => insertRteHtml(id, '<span style="color:#dc2626;font-weight:700;">&rarr;</span> ');
+        bar.appendChild(arrowBtn);
+
+        const hrBtn = document.createElement('button');
+        hrBtn.type = 'button';
+        hrBtn.className = 'rte-btn';
+        hrBtn.textContent = '---';
+        hrBtn.title = 'Insert Divider';
+        hrBtn.onclick = () => insertRteHtml(id, '<hr><div></div>');
+        bar.appendChild(hrBtn);
+
+        const resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.className = 'rte-btn';
+        resetBtn.style.marginLeft = 'auto';
+        resetBtn.textContent = 'Default';
+        resetBtn.title = 'Reset this Q&A to default script';
+        resetBtn.onclick = () => resetRichScript(id);
+        bar.appendChild(resetBtn);
+      });
+    }
+
+    function execRteCmd(id, cmd, value = null) {
+      const editor = document.getElementById(`script-box-${id}`);
+      if (!editor) return;
+      editor.focus();
+      try { document.execCommand('styleWithCSS', false, true); } catch (e) {}
+      document.execCommand(cmd, false, value);
+      saveRichScript(id, editor.innerHTML);
+    }
+
+    function insertRteHtml(id, html) {
+      const editor = document.getElementById(`script-box-${id}`);
+      if (!editor) return;
+      editor.focus();
+      try { document.execCommand('insertHTML', false, html); } catch (e) { editor.innerHTML += html; }
+      saveRichScript(id, editor.innerHTML);
+    }
+
+    function resetRichScript(id) {
+      richScripts[id] = DEFAULT_RICH_SCRIPTS[id];
+      const editor = document.getElementById(`script-box-${id}`);
+      if (editor) editor.innerHTML = richScripts[id];
+      try { localStorage.setItem(SCRIPTS_STORAGE_KEY, JSON.stringify(richScripts)); } catch (e) {}
+      showToast('Default Q&A script restored.');
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(CALL_STORAGE_KEY);
+        if (saved) {
+          state = { ...defaultState(), ...JSON.parse(saved) };
+          if (!state.apptDate) state.apptDate = getTodayDateString();
+          if (!state.apptTime) state.apptTime = '00:00';
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(CALL_STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.error(e); }
+    }
+
+    function loadRichScripts() {
+      try {
+        const saved = localStorage.getItem(SCRIPTS_STORAGE_KEY);
+        if (saved) richScripts = { ...DEFAULT_RICH_SCRIPTS, ...JSON.parse(saved) };
+      } catch (e) { console.error(e); }
+      ITEM_IDS.forEach(id => {
+        const editor = document.getElementById(`script-box-${id}`);
+        if (editor) {
+          editor.innerHTML = richScripts[id] !== undefined ? richScripts[id] : DEFAULT_RICH_SCRIPTS[id];
+          editor.addEventListener('input', () => saveRichScript(id, editor.innerHTML));
+        }
+      });
+    }
+
+    function initEditableTitles() {
+      try {
+        const saved = localStorage.getItem(TITLES_STORAGE_KEY);
+        if (saved) customTitles = JSON.parse(saved);
+      } catch (e) { console.error(e); }
+
+      ITEM_IDS.forEach(id => {
+        const card = document.getElementById(`card-${id}`);
+        if (!card) return;
+        const label = card.querySelector('.card-title');
+        if (!label) return;
+
+        // Apply saved custom title if available
+        if (customTitles[id]) {
+          label.textContent = customTitles[id];
+        }
+
+        label.classList.add('card-title-editable');
+        label.setAttribute('contenteditable', 'true');
+        label.setAttribute('spellcheck', 'false');
+        label.title = 'Click to edit this question (auto-saved)';
+
+        // Prevent clicking inside editable label from toggling checkbox
+        label.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        });
+
+        label.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            label.blur();
+          }
+        });
+
+        label.addEventListener('blur', () => {
+          const newText = label.textContent.trim();
+          if (newText) {
+            customTitles[id] = newText;
+            try { localStorage.setItem(TITLES_STORAGE_KEY, JSON.stringify(customTitles)); } catch (err) {}
+            updateManagerReport(
+              ITEM_IDS.filter(itemId => state.checked[itemId]).length,
+              ITEM_IDS.length
+            );
+            showToast('Question updated & synced to report!');
+          }
+        });
+
+        // Add small edit pencil button next to the title
+        if (!card.querySelector('.edit-title-btn')) {
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'edit-title-btn';
+          editBtn.title = 'Edit question';
+          editBtn.textContent = '✎';
+          editBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            label.focus();
+            // Select all text inside for quick editing
+            const range = document.createRange();
+            range.selectNodeContents(label);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          });
+          label.parentNode.insertBefore(editBtn, label.nextSibling);
+        }
+      });
+    }
+
+    function initEditableClosingBox() {
+      const closingIds = ['closingTitle', 'closingLead', 'closingMid1', 'closingMid2', 'closingFooter'];
+      let savedClosing = {};
+      try {
+        const raw = localStorage.getItem(CLOSING_STORAGE_KEY);
+        if (raw) savedClosing = JSON.parse(raw);
+      } catch (e) { console.error(e); }
+
+      closingIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (savedClosing[id] !== undefined) {
+          el.innerHTML = savedClosing[id];
+        }
+        el.addEventListener('input', () => {
+          savedClosing[id] = el.innerHTML;
+          try { localStorage.setItem(CLOSING_STORAGE_KEY, JSON.stringify(savedClosing)); } catch (err) {}
+        });
+      });
+    }
+
+    function initDragAndDrop() {
+      const container = document.querySelector('main.container');
+      const closingBox = document.querySelector('.closing-box');
+      if (!container) return;
+
+      // Apply saved card order on load
+      try {
+        const savedOrder = JSON.parse(localStorage.getItem(ORDER_STORAGE_KEY) || 'null');
+        if (Array.isArray(savedOrder) && savedOrder.length > 0) {
+          savedOrder.forEach(id => {
+            const card = document.getElementById(`card-${id}`);
+            if (card && closingBox) {
+              container.insertBefore(card, closingBox);
+            }
+          });
+        }
+      } catch (e) { console.error(e); }
+
+      let draggedCard = null;
+
+      ITEM_IDS.forEach(id => {
+        const card = document.getElementById(`card-${id}`);
+        if (!card) return;
+        const row = card.querySelector('.card-row');
+        if (!row) return;
+
+        // Add drag handle (⋮⋮) once
+        if (!card.querySelector('.drag-handle')) {
+          const handle = document.createElement('span');
+          handle.className = 'drag-handle';
+          handle.textContent = '⋮⋮';
+          handle.title = 'Drag to reorder question';
+          row.insertBefore(handle, row.firstChild);
+
+          handle.addEventListener('mousedown', () => { card.setAttribute('draggable', 'true'); });
+          handle.addEventListener('mouseup', () => { card.setAttribute('draggable', 'false'); });
+        }
+
+        card.addEventListener('dragstart', (e) => {
+          draggedCard = card;
+          card.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+        });
+
+        card.addEventListener('dragend', () => {
+          card.classList.remove('dragging');
+          card.setAttribute('draggable', 'false');
+          document.querySelectorAll('.card.drag-over').forEach(el => el.classList.remove('drag-over'));
+          draggedCard = null;
+
+          // Save new order to localStorage
+          const newOrder = Array.from(container.querySelectorAll('.card[id^="card-"]'))
+            .map(el => el.id.replace('card-', ''));
+          try { localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(newOrder)); } catch (err) {}
+          showToast('Question order saved!');
+        });
+
+        card.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          if (!draggedCard || draggedCard === card) return;
+          card.classList.add('drag-over');
+        });
+
+        card.addEventListener('dragleave', () => {
+          card.classList.remove('drag-over');
+        });
+
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          card.classList.remove('drag-over');
+          if (!draggedCard || draggedCard === card) return;
+          container.insertBefore(draggedCard, card);
+        });
+      });
+    }
+
+    function updateClosingScript() {
+      const timeFormatted = formatTime12h(state.apptTime);
+      const { dayName, dayMonth, spokenDate, spokenAlt } = formatDateParts(state.apptDate);
+
+      const scriptTimeEl = document.getElementById('scriptTime');
+      const scriptDayEl = document.getElementById('scriptDay');
+      const scriptDateEl = document.getElementById('scriptDate');
+      if (scriptTimeEl) scriptTimeEl.textContent = timeFormatted || '___AM/PM___';
+      if (scriptDayEl) scriptDayEl.textContent = dayName || '___Day___';
+      if (scriptDateEl) scriptDateEl.textContent = dayMonth || '___Date___';
+
+      const spokenBadge = document.getElementById('scriptSpokenBadge');
+      const closingExample = document.getElementById('closingExample');
+      if (spokenBadge && closingExample) {
+        if (spokenDate) {
+          spokenBadge.textContent = `(say: "${spokenDate}")`;
+          closingExample.innerHTML = `<strong>Say it naturally:</strong> "${spokenDate}" &nbsp;/&nbsp; "${spokenAlt}"`;
+        } else {
+          spokenBadge.textContent = `(pick date above)`;
+          closingExample.innerHTML = `<strong>Spoken guide:</strong> Select a date in #1 to see how to pronounce it out loud.`;
+        }
+      }
+
+      const preview = document.getElementById('apptPreview');
+      if (preview) {
+        if (timeFormatted || dayName) {
+          const sayLine = `${timeFormatted || '___AM/PM___'} on ${dayName || '___Day___'}${spokenDate ? ', ' + spokenDate : ''}`;
+          preview.innerHTML =
+            `Standard: <strong>${timeFormatted || '___AM/PM___'}</strong> on <strong>${dayName || '___Day___'}</strong>${dayMonth ? ', <strong>' + dayMonth + '</strong>' : ''}<br>` +
+            `<span class="say-pill">Say it like: ${sayLine}</span>`;
+        } else {
+          preview.innerHTML = `Pick a date &amp; time above to see how to say it out loud.`;
+        }
+      }
+    }
+
+    function updateProgressBar() {
+      const doneCount = ITEM_IDS.filter(id => state.checked[id]).length;
+      const total = ITEM_IDS.length;
+      const remaining = total - doneCount;
+      const pct = Math.round((doneCount / total) * 100);
+
+      const counterEl = document.getElementById('counterText');
+      if (counterEl) counterEl.textContent = `${doneCount} / ${total} Completed`;
+
+      const fill = document.getElementById('progressFill');
+      if (fill) {
+        fill.style.width = `${pct}%`;
+        fill.classList.toggle('done', remaining === 0);
+      }
+
+      const badge = document.getElementById('statusBadge');
+      if (badge) {
+        if (remaining === 0) {
+          badge.textContent = 'All Done! Report Ready';
+          badge.classList.add('done');
+        } else {
+          badge.textContent = `Remaining: ${remaining} item${remaining === 1 ? '' : 's'}`;
+          badge.classList.remove('done');
+        }
+      }
+
+      updateClosingScript();
+      updateManagerReport(doneCount, total);
+    }
+
+    function buildReportData() {
+      const timeFormatted = formatTime12h(state.apptTime);
+      const { dayName, dayMonth, spokenDate } = formatDateParts(state.apptDate);
+      const apptText = (timeFormatted || dayName || dayMonth)
+        ? `${timeFormatted || 'TBD'} on ${dayName || 'TBD'}${dayMonth ? ' (' + dayMonth + ')' : ''}${spokenDate ? ' — Say: ' + spokenDate : ''}`
+        : '';
+
+      const fullName = [state.firstName.trim(), state.lastName.trim()].filter(Boolean).join(' ');
+      const titleText = state.jobTitle === 'Other' ? (state.jobTitleCustom || 'Other') : state.jobTitle;
+      const sitText = [state.situation, state.situationNotes].filter(Boolean).join(' — ');
+      const freqText = state.frequencyCustom || state.frequency;
+      const seekText = [state.seeking, state.seekingNotes].filter(Boolean).join(' — ');
+      const rateText = state.rating ? `${state.rating}/10${state.ratingNotes ? ' — ' + state.ratingNotes : ''}` : state.ratingNotes;
+      const repBase = state.rep === 'Other Manager' ? `Other Manager: ${state.repCustom || ''}` : state.rep;
+      const repText = state.repNotes ? `${repBase ? repBase + ' ' : ''}(${state.repNotes})` : repBase;
+      const emailBase = state.emailStatus === 'Yes' ? (state.emailInput || 'Yes') : (state.emailStatus === 'No' ? 'Declined / No' : '');
+      const emailText = state.emailNotes ? `${emailBase ? emailBase + ' ' : ''}(${state.emailNotes})` : emailBase;
+      const bizText = (state.verifyBiz || state.bizAddress.trim())
+        ? `${state.bizAddress.trim() || 'Verified'}${state.verifyBiz ? ' [Verified]' : ''}`
+        : '';
+
+      return [
+        { label: customTitles.appt || DEFAULT_REPORT_LABELS.appt, value: apptText },
+        { label: customTitles.name || DEFAULT_REPORT_LABELS.name, value: fullName },
+        { label: customTitles.title || DEFAULT_REPORT_LABELS.title, value: titleText },
+        { label: customTitles.situation || DEFAULT_REPORT_LABELS.situation, value: sitText },
+        { label: customTitles.frequency || DEFAULT_REPORT_LABELS.frequency, value: freqText },
+        { label: customTitles.seeking || DEFAULT_REPORT_LABELS.seeking, value: seekText },
+        { label: customTitles.pain || DEFAULT_REPORT_LABELS.pain, value: state.painNotes },
+        { label: customTitles.rating || DEFAULT_REPORT_LABELS.rating, value: rateText },
+        { label: customTitles.rep || DEFAULT_REPORT_LABELS.rep, value: repText },
+        { label: customTitles.email || DEFAULT_REPORT_LABELS.email, value: emailText },
+        { label: customTitles.sqft || DEFAULT_REPORT_LABELS.sqft, value: state.sqftInput },
+        { label: 'Business Name & Address', value: bizText, full: true }
+      ];
+    }
+
+    function updateManagerReport(doneCount, total) {
+      const meta = document.getElementById('reportMeta');
+      const grid = document.getElementById('reportGrid');
+      if (!meta || !grid) return;
+
+      meta.textContent = `${doneCount} / ${total} Completed • Auto-updated from live call checklist`;
+      const rows = buildReportData();
+      grid.innerHTML = rows.map(r => `
+        <div class="report-row${r.full ? ' full' : ''}">
+          <div class="report-label">${escapeHtml(r.label)}</div>
+          <div class="report-value${r.value ? '' : ' muted'}">${escapeHtml(r.value || 'Pending / Not captured')}</div>
+        </div>
+      `).join('');
+    }
+
+    function syncUI() {
+      ITEM_IDS.forEach(id => {
+        const isChecked = !!state.checked[id];
+        const card = document.getElementById(`card-${id}`);
+        const chk = document.getElementById(`chk-${id}`);
+        const pill = document.getElementById(`pill-${id}`);
+        if (chk) chk.checked = isChecked;
+        if (card) {
+          card.classList.toggle('checked', isChecked);
+          const shouldHide =
+            (currentFilter === 'missing' && isChecked) ||
+            (currentFilter === 'done' && !isChecked);
+          card.classList.toggle('hidden', shouldHide);
+        }
+        if (pill) pill.textContent = isChecked ? 'Done' : 'Missing';
+      });
+
+      const fieldMap = {
+        apptDate: state.apptDate,
+        apptTime: state.apptTime,
+        apptNotes: state.apptNotes,
+        firstName: state.firstName,
+        lastName: state.lastName,
+        nameNotes: state.nameNotes,
+        jobTitleCustom: state.jobTitleCustom,
+        titleNotes: state.titleNotes,
+        situationNotes: state.situationNotes,
+        frequencyCustom: state.frequencyCustom,
+        seekingNotes: state.seekingNotes,
+        painNotes: state.painNotes,
+        ratingNotes: state.ratingNotes,
+        repCustom: state.repCustom,
+        repNotes: state.repNotes,
+        emailInput: state.emailInput,
+        emailNotes: state.emailNotes,
+        sqftInput: state.sqftInput,
+        bizAddress: state.bizAddress
+      };
+      Object.keys(fieldMap).forEach(id => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = fieldMap[id] || '';
+      });
+
+      const verifyChk = document.getElementById('chkVerifyBiz');
+      if (verifyChk) verifyChk.checked = !!state.verifyBiz;
+
+      setPillActive('jobTitle', state.jobTitle);
+      setPillActive('situation', state.situation);
+      setPillActive('frequency', state.frequency);
+      setPillActive('seeking', state.seeking);
+      setPillActive('rep', state.rep);
+      setPillActive('emailStatus', state.emailStatus);
+
+      const jobCustom = document.getElementById('jobTitleCustom');
+      if (jobCustom) jobCustom.style.display = state.jobTitle === 'Other' ? 'block' : 'none';
+
+      const repCustom = document.getElementById('repCustom');
+      if (repCustom) repCustom.style.display = state.rep === 'Other Manager' ? 'block' : 'none';
+
+      const emailIn = document.getElementById('emailInput');
+      if (emailIn) emailIn.style.display = state.emailStatus === 'Yes' ? 'block' : 'none';
+
+      // Rating buttons & hints
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.score === String(state.rating));
+      });
+      const rateHint = document.getElementById('rateHint');
+      if (rateHint) {
+        const num = parseInt(state.rating, 10);
+        if (num >= 9) {
+          rateHint.textContent = 'Tip: Ask if they are open to taking bids to compare value with their current provider.';
+          rateHint.classList.add('show');
+        } else if (num >= 1 && num <= 8) {
+          rateHint.textContent = 'Tip: Ask item #7 — what are some things the current company is not doing well?';
+          rateHint.classList.add('show');
+        } else {
+          rateHint.classList.remove('show');
+        }
+      }
+
+      // Smart conditional highlights
+      const inHouse = state.situation === 'In-House';
+      const outsource = state.situation === 'Outsource';
+      const cardSeeking = document.getElementById('card-seeking');
+      const cardPain = document.getElementById('card-pain');
+      const cardRating = document.getElementById('card-rating');
+      if (cardSeeking) cardSeeking.classList.toggle('highlighted', inHouse && !state.checked.seeking);
+      if (cardRating) cardRating.classList.toggle('highlighted', outsource && !state.checked.rating);
+      if (cardPain) cardPain.classList.toggle('highlighted', outsource && !state.checked.pain);
+
+      const tSeek = document.getElementById('tag-seeking-now');
+      const tPain = document.getElementById('tag-pain-now');
+      const tRate = document.getElementById('tag-rating-now');
+      if (tSeek) tSeek.style.display = inHouse ? 'inline-block' : 'none';
+      if (tPain) tPain.style.display = outsource ? 'inline-block' : 'none';
+      if (tRate) tRate.style.display = outsource ? 'inline-block' : 'none';
+
+      updateProgressBar();
+    }
+
+    function copyManagerReport() {
+      const doneCount = ITEM_IDS.filter(id => state.checked[id]).length;
+      const rows = buildReportData();
+      const lines = [
+        'MANAGER CALL REPORT — Janitorial Solutions',
+        `Completion: ${doneCount} / ${ITEM_IDS.length}`,
+        '----------------------------------------',
+        ...rows.map(r => `${r.label}: ${r.value || '—'}`)
+      ];
+
+      const temp = document.createElement('textarea');
+      temp.value = lines.join('\n');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Manager report copied!');
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function resetCall() {
+      state = defaultState();
+      saveState();
+      syncUI();
+      showToast('Call cleared (0 / 11). Scripts kept safe!');
+    }
+
+    function toggleDrawer(id) {
+      const drawer = document.getElementById(`drawer-${id}`);
+      const eyeBtn = document.getElementById(`eye-${id}`);
+      if (!drawer) return;
+      const isOpen = drawer.classList.toggle('open');
+      if (eyeBtn) eyeBtn.classList.toggle('active', isOpen);
+    }
+
+    function saveRichScript(id, html) {
+      richScripts[id] = html;
+      try {
+        localStorage.setItem(SCRIPTS_STORAGE_KEY, JSON.stringify(richScripts));
+      } catch (e) { console.error(e); }
+      const hint = document.getElementById(`hint-${id}`);
+      if (hint) {
+        hint.textContent = 'Saved ✓';
+        clearTimeout(hint._timer);
+        hint._timer = setTimeout(() => { hint.textContent = 'Saved'; }, 1200);
+      }
+    }
+
+    function toggleCheck(id, checked) {
+      state.checked[id] = !!checked;
+      saveState();
+      syncUI();
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.filter === filter);
+      });
+      syncUI();
+    }
+
+    function setPillActive(group, value) {
+      const wrap = document.querySelector(`.pills[data-group="${group}"]`);
+      if (!wrap) return;
+      wrap.querySelectorAll('.pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.value === value);
+      });
+    }
+
+    function saveField(key, value) {
+      state[key] = value;
+      saveState();
+      updateProgressBar();
+    }
+
+    function saveFieldAndCheck(key, value, checkId) {
+      state[key] = value;
+      if (checkId) {
+        if (checkId === 'name') {
+          state.checked.name = !!(state.firstName.trim() || state.lastName.trim());
+        } else {
+          state.checked[checkId] = !!String(value).trim();
+        }
+      }
+      saveState();
+      syncUI();
+    }
+
+    function handleApptChange() {
+      const dateEl = document.getElementById('apptDate');
+      const timeEl = document.getElementById('apptTime');
+      if (dateEl) state.apptDate = dateEl.value;
+      if (timeEl) state.apptTime = timeEl.value;
+      state.checked.appt = !!(state.apptDate && state.apptTime);
+      saveState();
+      syncUI();
+    }
+
+    function selectJobTitle(val) {
+      state.jobTitle = val;
+      state.checked.title = true;
+      saveState();
+      syncUI();
+    }
+
+    function selectSituation(val) {
+      state.situation = val;
+      state.checked.situation = true;
+      saveState();
+      syncUI();
+    }
+
+    function selectFrequency(val) {
+      state.frequency = val;
+      state.frequencyCustom = val;
+      state.checked.frequency = true;
+      saveState();
+      syncUI();
+    }
+
+    function selectSeeking(val) {
+      state.seeking = val;
+      state.checked.seeking = true;
+      saveState();
+      syncUI();
+    }
+
+    function selectRating(val) {
+      state.rating = val;
+      state.checked.rating = true;
+      saveState();
+      syncUI();
+    }
+
+    function selectRep(val) {
+      state.rep = val;
+      state.checked.rep = true;
+      saveState();
+      syncUI();
+    }
+
+    function selectEmailStatus(val) {
+      state.emailStatus = val;
+      if (val === 'No') {
+        state.checked.email = true;
+      } else if (val === 'Yes') {
+        state.checked.email = !!state.emailInput.trim();
+      }
+      saveState();
+      syncUI();
+    }
+
+    function toggleBizVerify(checked) {
+      state.verifyBiz = !!checked;
+      saveState();
+      updateProgressBar();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      buildRatingButtons();
+      buildRichToolbars();
+      loadState();
+      loadRichScripts();
+      initEditableTitles();
+      initEditableClosingBox();
+      initDragAndDrop();
+
+      const apptDateEl = document.getElementById('apptDate');
+      const apptTimeEl = document.getElementById('apptTime');
+      if (apptDateEl) {
+        apptDateEl.addEventListener('input', handleApptChange);
+        apptDateEl.addEventListener('change', handleApptChange);
+      }
+      if (apptTimeEl) {
+        apptTimeEl.addEventListener('input', handleApptChange);
+        apptTimeEl.addEventListener('change', handleApptChange);
+      }
+
+      syncUI();
+      updateClosingScript();
+    });
+  </script>
+
+</body></html>
