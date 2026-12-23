@@ -1496,7 +1496,7 @@
     }
 
     function showToast(msg) {
-      const el = document.getElementById('toast');
+      const el = getEl('toast');
       if (!el) return;
       el.textContent = msg;
       el.classList.add('show');
@@ -1534,7 +1534,7 @@
     }
 
     function buildRatingButtons() {
-      const grid = document.getElementById('ratingGrid');
+      const grid = getEl('ratingGrid');
       if (!grid) return;
       grid.innerHTML = '';
       for (let i = 1; i <= 10; i++) {
@@ -1549,7 +1549,7 @@
     }
 
     function buildRichToolbars() {
-      document.querySelectorAll('.rte-toolbar').forEach(bar => {
+      getAll('.rte-toolbar').forEach(bar => {
         const id = bar.dataset.rteFor;
         bar.innerHTML = '';
 
@@ -1607,7 +1607,7 @@
     }
 
     function execRteCmd(id, cmd, value = null) {
-      const editor = document.getElementById(`script-box-${id}`);
+      const editor = getEl(`script-box-${id}`);
       if (!editor) return;
       editor.focus();
       try { document.execCommand('styleWithCSS', false, true); } catch (e) {}
@@ -1616,7 +1616,7 @@
     }
 
     function insertRteHtml(id, html) {
-      const editor = document.getElementById(`script-box-${id}`);
+      const editor = getEl(`script-box-${id}`);
       if (!editor) return;
       editor.focus();
       try { document.execCommand('insertHTML', false, html); } catch (e) { editor.innerHTML += html; }
@@ -1625,7 +1625,7 @@
 
     function resetRichScript(id) {
       richScripts[id] = DEFAULT_RICH_SCRIPTS[id];
-      const editor = document.getElementById(`script-box-${id}`);
+      const editor = getEl(`script-box-${id}`);
       if (editor) editor.innerHTML = richScripts[id];
       try { localStorage.setItem(SCRIPTS_STORAGE_KEY, JSON.stringify(richScripts)); } catch (e) {}
       showToast('Default Q&A script restored.');
@@ -1652,7 +1652,7 @@
         if (saved) richScripts = { ...DEFAULT_RICH_SCRIPTS, ...JSON.parse(saved) };
       } catch (e) { console.error(e); }
       ITEM_IDS.forEach(id => {
-        const editor = document.getElementById(`script-box-${id}`);
+        const editor = getEl(`script-box-${id}`);
         if (editor) {
           editor.innerHTML = richScripts[id] !== undefined ? richScripts[id] : DEFAULT_RICH_SCRIPTS[id];
           editor.addEventListener('input', () => saveRichScript(id, editor.innerHTML));
@@ -1667,7 +1667,7 @@
       } catch (e) { console.error(e); }
 
       ITEM_IDS.forEach(id => {
-        const card = document.getElementById(`card-${id}`);
+        const card = getEl(`card-${id}`);
         if (!card) return;
         const label = card.querySelector('.card-title');
         if (!label) return;
@@ -1740,7 +1740,7 @@
       } catch (e) { console.error(e); }
 
       closingIds.forEach(id => {
-        const el = document.getElementById(id);
+        const el = getEl(id);
         if (!el) return;
         if (savedClosing[id] !== undefined) {
           el.innerHTML = savedClosing[id];
@@ -1762,7 +1762,7 @@
         const savedOrder = JSON.parse(localStorage.getItem(ORDER_STORAGE_KEY) || 'null');
         if (Array.isArray(savedOrder) && savedOrder.length > 0) {
           savedOrder.forEach(id => {
-            const card = document.getElementById(`card-${id}`);
+            const card = getEl(`card-${id}`);
             if (card && closingBox) {
               container.insertBefore(card, closingBox);
             }
@@ -1773,7 +1773,7 @@
       let draggedCard = null;
 
       ITEM_IDS.forEach(id => {
-        const card = document.getElementById(`card-${id}`);
+        const card = getEl(`card-${id}`);
         if (!card) return;
         const row = card.querySelector('.card-row');
         if (!row) return;
@@ -1799,7 +1799,7 @@
         card.addEventListener('dragend', () => {
           card.classList.remove('dragging');
           card.setAttribute('draggable', 'false');
-          document.querySelectorAll('.card.drag-over').forEach(el => el.classList.remove('drag-over'));
+          getAll('.card.drag-over').forEach(el => el.classList.remove('drag-over'));
           draggedCard = null;
 
           // Save new order to localStorage
@@ -1832,15 +1832,15 @@
       const timeFormatted = formatTime12h(state.apptTime);
       const { dayName, dayMonth, spokenDate, spokenAlt } = formatDateParts(state.apptDate);
 
-      const scriptTimeEl = document.getElementById('scriptTime');
-      const scriptDayEl = document.getElementById('scriptDay');
-      const scriptDateEl = document.getElementById('scriptDate');
+      const scriptTimeEl = getEl('scriptTime');
+      const scriptDayEl = getEl('scriptDay');
+      const scriptDateEl = getEl('scriptDate');
       if (scriptTimeEl) scriptTimeEl.textContent = timeFormatted || '___AM/PM___';
       if (scriptDayEl) scriptDayEl.textContent = dayName || '___Day___';
       if (scriptDateEl) scriptDateEl.textContent = dayMonth || '___Date___';
 
-      const spokenBadge = document.getElementById('scriptSpokenBadge');
-      const closingExample = document.getElementById('closingExample');
+      const spokenBadge = getEl('scriptSpokenBadge');
+      const closingExample = getEl('closingExample');
       if (spokenBadge && closingExample) {
         if (spokenDate) {
           spokenBadge.textContent = `(say: "${spokenDate}")`;
@@ -1851,7 +1851,7 @@
         }
       }
 
-      const preview = document.getElementById('apptPreview');
+      const preview = getEl('apptPreview');
       if (preview) {
         if (timeFormatted || dayName) {
           const sayLine = `${timeFormatted || '___AM/PM___'} on ${dayName || '___Day___'}${spokenDate ? ', ' + spokenDate : ''}`;
@@ -1870,16 +1870,16 @@
       const remaining = total - doneCount;
       const pct = Math.round((doneCount / total) * 100);
 
-      const counterEl = document.getElementById('counterText');
+      const counterEl = getEl('counterText');
       if (counterEl) counterEl.textContent = `${doneCount} / ${total} Completed`;
 
-      const fill = document.getElementById('progressFill');
+      const fill = getEl('progressFill');
       if (fill) {
         fill.style.width = `${pct}%`;
         fill.classList.toggle('done', remaining === 0);
       }
 
-      const badge = document.getElementById('statusBadge');
+      const badge = getEl('statusBadge');
       if (badge) {
         if (remaining === 0) {
           badge.textContent = 'All Done! Report Ready';
@@ -1932,8 +1932,8 @@
     }
 
     function updateManagerReport(doneCount, total) {
-      const meta = document.getElementById('reportMeta');
-      const grid = document.getElementById('reportGrid');
+      const meta = getEl('reportMeta');
+      const grid = getEl('reportGrid');
       if (!meta || !grid) return;
 
       meta.textContent = `${doneCount} / ${total} Completed • Auto-updated from live call checklist`;
@@ -1949,9 +1949,9 @@
     function syncUI() {
       ITEM_IDS.forEach(id => {
         const isChecked = !!state.checked[id];
-        const card = document.getElementById(`card-${id}`);
-        const chk = document.getElementById(`chk-${id}`);
-        const pill = document.getElementById(`pill-${id}`);
+        const card = getEl(`card-${id}`);
+        const chk = getEl(`chk-${id}`);
+        const pill = getEl(`pill-${id}`);
         if (chk) chk.checked = isChecked;
         if (card) {
           card.classList.toggle('checked', isChecked);
@@ -1985,11 +1985,11 @@
         bizAddress: state.bizAddress
       };
       Object.keys(fieldMap).forEach(id => {
-        const el = document.getElementById(id);
+        const el = getEl(id);
         if (el && document.activeElement !== el) el.value = fieldMap[id] || '';
       });
 
-      const verifyChk = document.getElementById('chkVerifyBiz');
+      const verifyChk = getEl('chkVerifyBiz');
       if (verifyChk) verifyChk.checked = !!state.verifyBiz;
 
       setPillActive('jobTitle', state.jobTitle);
@@ -1999,20 +1999,20 @@
       setPillActive('rep', state.rep);
       setPillActive('emailStatus', state.emailStatus);
 
-      const jobCustom = document.getElementById('jobTitleCustom');
+      const jobCustom = getEl('jobTitleCustom');
       if (jobCustom) jobCustom.style.display = state.jobTitle === 'Other' ? 'block' : 'none';
 
-      const repCustom = document.getElementById('repCustom');
+      const repCustom = getEl('repCustom');
       if (repCustom) repCustom.style.display = state.rep === 'Other Manager' ? 'block' : 'none';
 
-      const emailIn = document.getElementById('emailInput');
+      const emailIn = getEl('emailInput');
       if (emailIn) emailIn.style.display = state.emailStatus === 'Yes' ? 'block' : 'none';
 
       // Rating buttons & hints
-      document.querySelectorAll('.rate-btn').forEach(btn => {
+      getAll('.rate-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.score === String(state.rating));
       });
-      const rateHint = document.getElementById('rateHint');
+      const rateHint = getEl('rateHint');
       if (rateHint) {
         const num = parseInt(state.rating, 10);
         if (num >= 9) {
@@ -2029,16 +2029,16 @@
       // Smart conditional highlights
       const inHouse = state.situation === 'In-House';
       const outsource = state.situation === 'Outsource';
-      const cardSeeking = document.getElementById('card-seeking');
-      const cardPain = document.getElementById('card-pain');
-      const cardRating = document.getElementById('card-rating');
+      const cardSeeking = getEl('card-seeking');
+      const cardPain = getEl('card-pain');
+      const cardRating = getEl('card-rating');
       if (cardSeeking) cardSeeking.classList.toggle('highlighted', inHouse && !state.checked.seeking);
       if (cardRating) cardRating.classList.toggle('highlighted', outsource && !state.checked.rating);
       if (cardPain) cardPain.classList.toggle('highlighted', outsource && !state.checked.pain);
 
-      const tSeek = document.getElementById('tag-seeking-now');
-      const tPain = document.getElementById('tag-pain-now');
-      const tRate = document.getElementById('tag-rating-now');
+      const tSeek = getEl('tag-seeking-now');
+      const tPain = getEl('tag-pain-now');
+      const tRate = getEl('tag-rating-now');
       if (tSeek) tSeek.style.display = inHouse ? 'inline-block' : 'none';
       if (tPain) tPain.style.display = outsource ? 'inline-block' : 'none';
       if (tRate) tRate.style.display = outsource ? 'inline-block' : 'none';
@@ -2079,8 +2079,8 @@
     }
 
     function toggleDrawer(id) {
-      const drawer = document.getElementById(`drawer-${id}`);
-      const eyeBtn = document.getElementById(`eye-${id}`);
+      const drawer = getEl(`drawer-${id}`);
+      const eyeBtn = getEl(`eye-${id}`);
       if (!drawer) return;
       const isOpen = drawer.classList.toggle('open');
       if (eyeBtn) eyeBtn.classList.toggle('active', isOpen);
@@ -2091,7 +2091,7 @@
       try {
         localStorage.setItem(SCRIPTS_STORAGE_KEY, JSON.stringify(richScripts));
       } catch (e) { console.error(e); }
-      const hint = document.getElementById(`hint-${id}`);
+      const hint = getEl(`hint-${id}`);
       if (hint) {
         hint.textContent = 'Saved ✓';
         clearTimeout(hint._timer);
@@ -2107,7 +2107,7 @@
 
     function setFilter(filter) {
       currentFilter = filter;
-      document.querySelectorAll('.filter-tab').forEach(tab => {
+      getAll('.filter-tab').forEach(tab => {
         tab.classList.toggle('active', tab.dataset.filter === filter);
       });
       syncUI();
@@ -2141,8 +2141,8 @@
     }
 
     function handleApptChange() {
-      const dateEl = document.getElementById('apptDate');
-      const timeEl = document.getElementById('apptTime');
+      const dateEl = getEl('apptDate');
+      const timeEl = getEl('apptTime');
       if (dateEl) state.apptDate = dateEl.value;
       if (timeEl) state.apptTime = timeEl.value;
       state.checked.appt = !!(state.apptDate && state.apptTime);
@@ -2219,8 +2219,8 @@
       initEditableClosingBox();
       initDragAndDrop();
 
-      const apptDateEl = document.getElementById('apptDate');
-      const apptTimeEl = document.getElementById('apptTime');
+      const apptDateEl = getEl('apptDate');
+      const apptTimeEl = getEl('apptTime');
       if (apptDateEl) {
         apptDateEl.addEventListener('input', handleApptChange);
         apptDateEl.addEventListener('change', handleApptChange);
@@ -2237,6 +2237,14 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
         let pipWindow = null;
+           function getEl(id) {
+      return document.getElementById(id) || (pipWindow && !pipWindow.closed ? pipWindow.document.getElementById(id) : null);
+    }
+    function getAll(sel) {
+      const list = [...document.querySelectorAll(sel)];
+      if (pipWindow && !pipWindow.closed) list.push(...pipWindow.document.querySelectorAll(sel));
+      return list;
+    }
     async function toggleFloatWindow() {
       if (pipWindow && !pipWindow.closed) {
         pipWindow.close();
@@ -2265,7 +2273,7 @@
         pipWindow.document.body.style.padding = '10px';
         pipWindow.document.body.appendChild(main);
 
-        const btn = document.getElementById('pinFloatBtn');
+        const btn = getEl('pinFloatBtn');
         if (btn) btn.textContent = '↩ Unpin';
 
         pipWindow.addEventListener('pagehide', () => {
