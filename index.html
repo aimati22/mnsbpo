@@ -862,9 +862,10 @@
     <div class="header-inner">
       <div class="header-top">
         <div class="brand">
-        <div class="logo">
-  <img src="john.png" alt="John Martin" onerror="this.remove(); if(!this.parentElement.textContent.trim()) this.parentElement.textContent='JS';">
-</div>
+          <div class="logo">
+            <img src="john.png" alt="John Martin" onerror="this.remove(); if(!this.parentElement.textContent.trim()) this.parentElement.textContent='JS';">
+          </div>
+          <div>
             <h1>MNS BPO</h1>
             <p>Live Call Companion &amp; Closing Script — Janitorial Solutions</p>
           </div>
@@ -1481,7 +1482,22 @@
       email: '10. Email',
       sqft: '11. Facility Size (SQ ft)'
     };
-
+    let pipWindow = null;
+    function getEl(id) {
+      if (pipWindow && !pipWindow.closed) {
+        const pipEl = pipWindow.document.getElementById(id);
+        if (pipEl) return pipEl;
+      }
+      return document.getElementById(id);
+    }
+    function getAll(sel) {
+      const list = [];
+      if (pipWindow && !pipWindow.closed) {
+        list.push(...pipWindow.document.querySelectorAll(sel));
+      }
+      list.push(...document.querySelectorAll(sel));
+      return [...new Set(list)];
+    }
     let state = defaultState();
     let richScripts = { ...DEFAULT_RICH_SCRIPTS };
     let customTitles = {};
@@ -1985,8 +2001,8 @@
         bizAddress: state.bizAddress
       };
       Object.keys(fieldMap).forEach(id => {
-        const el = getEl(id);
-        if (el && document.activeElement !== el) el.value = fieldMap[id] || '';
+      const el = getEl(id);
+      if (el && el.ownerDocument.activeElement !== el) el.value = fieldMap[id] || '';
       });
 
       const verifyChk = getEl('chkVerifyBiz');
@@ -2233,14 +2249,6 @@
       syncUI();
       updateClosingScript();
     });
-        if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-        let pipWindow = null;
-           function getEl(id) {
-      return document.getElementById(id) || (pipWindow && !pipWindow.closed ? pipWindow.document.getElementById(id) : null);
-    }
-    function getAll(sel) {
       const list = [...document.querySelectorAll(sel)];
       if (pipWindow && !pipWindow.closed) list.push(...pipWindow.document.querySelectorAll(sel));
       return list;
@@ -2275,7 +2283,8 @@
 
         const btn = getEl('pinFloatBtn');
         if (btn) btn.textContent = '↩ Unpin';
-
+        buildRichToolbars();
+        syncUI();
         pipWindow.addEventListener('pagehide', () => {
           placeholder.parentNode.insertBefore(main, placeholder);
           placeholder.remove();
