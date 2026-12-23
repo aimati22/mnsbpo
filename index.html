@@ -2157,6 +2157,13 @@
     }
 
     function handleApptChange() {
+          function ensureFloatingSync(){
+      if (pipWindow && !pipWindow.closed) {
+        buildRichToolbars();
+        syncUI();
+        updateClosingScript();
+      }
+    }
       const dateEl = getEl('apptDate');
       const timeEl = getEl('apptTime');
       if (dateEl) state.apptDate = dateEl.value;
@@ -2258,16 +2265,28 @@
         pipWindow.document.body.style.padding = '10px';
         pipWindow.document.body.appendChild(main);
 
-        const btn = getEl('pinFloatBtn');
+            const btn = getEl('pinFloatBtn');
         if (btn) btn.textContent = '↩ Unpin';
-        buildRichToolbars();
-        syncUI();
+
+        const pipDate = pipWindow.document.getElementById('apptDate');
+        const pipTime = pipWindow.document.getElementById('apptTime');
+        if (pipDate) {
+          pipDate.addEventListener('input', handleApptChange);
+          pipDate.addEventListener('change', handleApptChange);
+        }
+        if (pipTime) {
+          pipTime.addEventListener('input', handleApptChange);
+          pipTime.addEventListener('change', handleApptChange);
+        }
+
+        ensureFloatingSync();
+
         pipWindow.addEventListener('pagehide', () => {
           placeholder.parentNode.insertBefore(main, placeholder);
           placeholder.remove();
           pipWindow = null;
           if (btn) btn.textContent = '📌 Pin / Float';
-        });
+          syncUI();
       } catch (err) {
         showToast('Could not open floating window.');
       }
