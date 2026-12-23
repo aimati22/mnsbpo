@@ -862,10 +862,9 @@
     <div class="header-inner">
       <div class="header-top">
         <div class="brand">
-          <div class="logo">
-            <img src="john.png" alt="John Martin" onerror="this.remove(); if(!this.parentElement.textContent.trim()) this.parentElement.textContent='JS';">
-          </div>
-          <div>
+        <div class="logo">
+  <img src="john.png" alt="John Martin" onerror="this.remove(); if(!this.parentElement.textContent.trim()) this.parentElement.textContent='JS';">
+</div>
             <h1>MNS BPO</h1>
             <p>Live Call Companion &amp; Closing Script — Janitorial Solutions</p>
           </div>
@@ -1482,22 +1481,7 @@
       email: '10. Email',
       sqft: '11. Facility Size (SQ ft)'
     };
-    let pipWindow = null;
-    function getEl(id) {
-      if (pipWindow && !pipWindow.closed) {
-        const pipEl = pipWindow.document.getElementById(id);
-        if (pipEl) return pipEl;
-      }
-      return document.getElementById(id);
-    }
-    function getAll(sel) {
-      const list = [];
-      if (pipWindow && !pipWindow.closed) {
-        list.push(...pipWindow.document.querySelectorAll(sel));
-      }
-      list.push(...document.querySelectorAll(sel));
-      return [...new Set(list)];
-    }
+
     let state = defaultState();
     let richScripts = { ...DEFAULT_RICH_SCRIPTS };
     let customTitles = {};
@@ -2001,8 +1985,8 @@
         bizAddress: state.bizAddress
       };
       Object.keys(fieldMap).forEach(id => {
-      const el = getEl(id);
-      if (el && el.ownerDocument.activeElement !== el) el.value = fieldMap[id] || '';
+        const el = getEl(id);
+        if (el && document.activeElement !== el) el.value = fieldMap[id] || '';
       });
 
       const verifyChk = getEl('chkVerifyBiz');
@@ -2157,13 +2141,6 @@
     }
 
     function handleApptChange() {
-          function ensureFloatingSync(){
-      if (pipWindow && !pipWindow.closed) {
-        buildRichToolbars();
-        syncUI();
-        updateClosingScript();
-      }
-    }
       const dateEl = getEl('apptDate');
       const timeEl = getEl('apptTime');
       if (dateEl) state.apptDate = dateEl.value;
@@ -2226,6 +2203,25 @@
       saveState();
       syncUI();
     }
+
+    function toggleBizVerify(checked) {
+      state.verifyBiz = !!checked;
+      saveState();
+      updateProgressBar();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      buildRatingButtons();
+      buildRichToolbars();
+      loadState();
+      loadRichScripts();
+      initEditableTitles();
+      initEditableClosingBox();
+      initDragAndDrop();
+
+      const apptDateEl = getEl('apptDate');
+      const apptTimeEl = getEl('apptTime');
+      if (apptDateEl) {
         apptDateEl.addEventListener('input', handleApptChange);
         apptDateEl.addEventListener('change', handleApptChange);
       }
@@ -2237,6 +2233,18 @@
       syncUI();
       updateClosingScript();
     });
+        if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+        let pipWindow = null;
+           function getEl(id) {
+      return document.getElementById(id) || (pipWindow && !pipWindow.closed ? pipWindow.document.getElementById(id) : null);
+    }
+    function getAll(sel) {
+      const list = [...document.querySelectorAll(sel)];
+      if (pipWindow && !pipWindow.closed) list.push(...pipWindow.document.querySelectorAll(sel));
+      return list;
+    }
     async function toggleFloatWindow() {
       if (pipWindow && !pipWindow.closed) {
         pipWindow.close();
@@ -2265,37 +2273,15 @@
         pipWindow.document.body.style.padding = '10px';
         pipWindow.document.body.appendChild(main);
 
-            const btn = getEl('pinFloatBtn');
+        const btn = getEl('pinFloatBtn');
         if (btn) btn.textContent = '↩ Unpin';
-
-        const pipDate = pipWindow.document.getElementById('apptDate');
-        const pipTime = pipWindow.document.getElementById('apptTime');
-        if (pipDate) {
-          pipDate.addEventListener('input', handleApptChange);
-          pipDate.addEventListener('change', handleApptChange);
-        }
-        if (pipTime) {
-          pipTime.addEventListener('input', handleApptChange);
-          pipTime.addEventListener('change', handleApptChange);
-        }
-
-        ensureFloatingSync();
-        pipWindow.document.addEventListener('click', (e) => {
-          const eyeBtn = e.target.closest('.eye-btn');
-          if (eyeBtn && eyeBtn.id && eyeBtn.id.startsWith('eye-')) {
-            e.preventDefault();
-            const id = eyeBtn.id.replace('eye-', '');
-            toggleDrawer(id);
-          }
-        });
 
         pipWindow.addEventListener('pagehide', () => {
           placeholder.parentNode.insertBefore(main, placeholder);
           placeholder.remove();
           pipWindow = null;
           if (btn) btn.textContent = '📌 Pin / Float';
-          syncUI();
-          });
+        });
       } catch (err) {
         showToast('Could not open floating window.');
       }
