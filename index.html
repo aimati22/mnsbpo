@@ -2280,6 +2280,14 @@
         }
 
         ensureFloatingSync();
+        pipWindow.document.addEventListener('click', (e) => {
+          const eyeBtn = e.target.closest('.eye-btn');
+          if (eyeBtn && eyeBtn.id && eyeBtn.id.startsWith('eye-')) {
+            e.preventDefault();
+            const id = eyeBtn.id.replace('eye-', '');
+            toggleDrawer(id);
+          }
+        });
 
         pipWindow.addEventListener('pagehide', () => {
           placeholder.parentNode.insertBefore(main, placeholder);
